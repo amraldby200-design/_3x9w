@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أكواد حساسية وأزرار تحكم ببجي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --bg-glow: radial-gradient(circle at 50% -10%, rgba(37, 99, 235, 0.12), transparent 55%);
+      --surface: rgba(255, 255, 255, 0.9);
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --success: #16a34a;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --code-bg: #f8fafc;
+      --shadow: 0 10px 25px -12px rgba(15, 23, 42, 0.08);
+      --shadow-hover: 0 18px 32px -14px rgba(15, 23, 42, 0.14);
+    }
+
+    body.dark {
+      --bg: #090d16;
+      --bg-glow: radial-gradient(circle at 50% -10%, rgba(59, 130, 246, 0.18), transparent 55%);
+      --surface: rgba(15, 23, 42, 0.85);
+      --card: #111827;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --primary: #2563eb;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --code-bg: #0b1120;
+      --shadow: 0 10px 25px -12px rgba(0, 0, 0, 0.45);
+      --shadow-hover: 0 18px 35px -14px rgba(0, 0, 0, 0.65);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-glow);
+      background-attachment: fixed;
+      color: var(--text);
+      padding: 0 16px 56px;
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      margin: 0 -16px 14px;
+      padding: 14px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #1d4ed8);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.55);
+      flex-shrink: 0;
+    }
+
+    .brand h1 { font-size: 1.16rem; font-weight: 800; }
+    .brand p { font-size: 0.8rem; color: var(--muted); }
+
+    .topbar-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .user-chip {
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+      color: var(--accent);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      direction: ltr;
+    }
+
+    .user-chip button {
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      direction: rtl;
+    }
+
+    .user-chip button.copied { background: var(--success); }
+
+    .stats { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .stat-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .stat-dot.green { background: var(--success); }
+
+    .container { max-width: 1180px; margin: 0 auto; }
+
+    .news-ticker {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .news-ticker strong { color: var(--text); }
+
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .search-box { flex: 1 1 230px; }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 15px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--code-bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      background: var(--card);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 9px 13px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn.primary:hover { background: var(--accent); border-color: var(--accent); }
+
+    .btn.telegram {
+      background: rgba(2, 132, 199, 0.12);
+      border-color: rgba(2, 132, 199, 0.35);
+      color: #0284c7;
+    }
+    body.dark .btn.telegram { color: #38bdf8; }
+    .btn.telegram:hover { background: #0284c7; color: #fff; border-color: #0284c7; }
+
+    .btn.whatsapp {
+      background: rgba(22, 163, 74, 0.1);
+      border-color: rgba(22, 163, 74, 0.35);
+      color: var(--success);
+    }
+    .btn.whatsapp:hover { background: var(--success); color: #fff; border-color: var(--success); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      min-width: 0;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    }
+
+    .card.is-empty { opacity: 0.72; }
+    .card.is-highlighted { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--border);
+      min-width: 0;
+    }
+
+    .player-meta { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .player-name {
+      font-size: 0.98rem;
+      font-weight: 800;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .card-tools { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--code-bg);
+      color: var(--muted);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      display: grid;
+      place-items: center;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover { color: var(--accent); border-color: var(--accent); }
+    .icon-btn.fav { color: var(--warning); border-color: color-mix(in srgb, var(--warning) 45%, var(--border)); background: rgba(217, 119, 6, 0.1); }
+    .icon-btn.warn:hover { color: var(--danger); border-color: var(--danger); }
+
+    .slot-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .code-group { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .code-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+
+    .code-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      min-width: 0;
+    }
+
+    .code-text {
+      flex: 1;
+      min-width: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.83rem;
+      direction: ltr;
+      text-align: left;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      user-select: all;
+    }
+
+    .code-text.empty,
+    .code-text.note {
+      font-family: "Cairo", system-ui, sans-serif;
+      color: var(--muted);
+      text-align: right;
+      direction: rtl;
+      user-select: none;
+      font-size: 0.8rem;
+    }
+
+    .copy-btn {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover:not(:disabled) { background: var(--accent); }
+    .copy-btn:disabled { background: var(--border); color: var(--muted); cursor: not-allowed; }
+    .copy-btn.copied { background: var(--success); color: #fff; }
+    .copy-btn.error { background: var(--danger); color: #fff; }
+
+    .card-footer-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+
+    .card-footer-btn {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid transparent;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .card-footer-btn:hover:not(:disabled) { background: var(--accent); color: #fff; }
+    .card-footer-btn:disabled { background: var(--code-bg); color: var(--muted); border-color: var(--border); cursor: not-allowed; }
+    .card-footer-btn.copied { background: var(--success); color: #fff; }
+
+    .link-btn {
+      background: var(--code-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .link-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .link-btn.copied { background: var(--success); color: #fff; border-color: var(--success); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(2, 6, 23, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow-hover);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal h2 { font-size: 1.08rem; font-weight: 800; }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--code-bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--accent); }
+
+    .modal-hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--muted);
+      padding: 48px 16px;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 18px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner { flex-direction: column; align-items: flex-start; }
+      .actions, .actions .btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">P</div>
+        <div>
+          <h1>أكواد حساسية وأزرار تحكم ببجي</h1>
+          <p>30 خانة منظمة للنسخ السريع والمباشر</p>
+        </div>
+      </div>
+
+      <div class="topbar-meta">
+        <div class="user-chip">
+          <span id="accountHandle">@UP_ROK</span>
+          <button type="button" id="copyHandleBtn">نسخ</button>
+        </div>
+        <div class="stats">
+          <span class="stat-pill"><i class="stat-dot"></i><span id="sensCount">الحساسية: 0</span></span>
+          <span class="stat-pill"><i class="stat-dot green"></i><span id="ctrlCount">التحكم: 0</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="news-ticker">
+      <div><strong>آخر تحديث:</strong> توسعة القائمة إلى 30 خانة + دعم المفضلة والروابط المباشرة وإرسال الأكواد.</div>
+      <span id="favCounter">المفضلة: 0</span>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ابحث باسم اللاعب أو رقم الخانة..." autocomplete="off" />
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" id="favOnlyBtn">المفضلة فقط</button>
+        <button type="button" class="btn" id="filledOnlyBtn">المعبأة فقط</button>
+        <button type="button" class="btn primary" id="openSubmitBtn">إضافة / إرسال كود</button>
+        <button type="button" class="btn" id="themeBtn">الوضع الليلي</button>
+        <a
+          class="btn telegram"
+          href="https://t.me/UP_ROK?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A5%D8%A8%D9%84%D8%A7%D8%BA%20%D8%B9%D9%86%20%D9%85%D8%B4%D9%83%D9%84%D8%A9%20%D9%81%D9%8A%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A3%D9%83%D9%88%D8%A7%D8%AF%20%D8%A8%D8%A8%D8%AC%D9%8A"
+          target="_blank"
+          rel="noopener noreferrer"
+        >إبلاغ عن مشكلة</a>
+        <a
+          class="btn whatsapp"
+          href="https://wa.me/967773473761?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D9%84%D8%AF%D9%8A%20%D9%85%D9%84%D8%A7%D8%AD%D8%B8%D8%A9%20%D8%A3%D9%88%20%D9%83%D9%88%D8%AF%20%D8%A8%D8%A8%D8%AC%D9%8A%20%D9%84%D9%84%D8%A5%D8%B6%D8%A7%D9%81%D8%A9"
+          target="_blank"
+          rel="noopener noreferrer"
+        >واتساب</a>
+      </div>
+    </div>
+
+    <main class="grid" id="cardsGrid"></main>
+  </div>
+
+  <div class="modal-backdrop" id="submitModal" aria-hidden="true">
+    <div class="modal">
+      <h2>إضافة كود جديد أو إرساله للمراجعة</h2>
+      <form id="submitForm">
+        <div class="field">
+          <label for="subName">اسم اللاعب</label>
+          <input type="text" id="subName" required placeholder="مثال: لاعب جديد" />
+        </div>
+        <div class="field">
+          <label for="subSens">كود الحساسية</label>
+          <input type="text" id="subSens" dir="ltr" placeholder="1-7706-..." />
+        </div>
+        <div class="field">
+          <label for="subCtrl">كود أزرار التحكم (اختياري)</label>
+          <input type="text" id="subCtrl" dir="ltr" placeholder="1-7660-... أو حساسية فقط" />
+        </div>
+        <div class="field">
+          <label for="subNote">ملاحظة إضافية</label>
+          <textarea id="subNote" rows="2" placeholder="الجهاز، الفريمات، أو الجيروسكوب..."></textarea>
+        </div>
+        <p class="modal-hint">الحفظ في الخانات يُخزَّن في متصفحك فقط؛ لنشر الكود للجميع استخدم «إرسال عبر تلجرام».</p>
+        <div class="modal-actions">
+          <button type="button" class="btn" id="closeModalBtn">إلغاء</button>
+          <button type="button" class="btn telegram" id="sendTelegramSubBtn">إرسال عبر تلجرام</button>
+          <button type="submit" class="btn primary">حفظ في الخانات</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const THEME_KEY = "pubg_codes_theme_v1";
+    const FAV_KEY = "pubg_codes_favs_v1";
+    const EXTRA_KEY = "pubg_codes_extra_v1";
+    const ACCOUNT_HANDLE = "UP_ROK";
+
+    const BASE_PLAYERS = [
+      { name: "نت بوس ",  sensitivity: "1-7706-7536-6547-1612-334", controls: "1-7660-0237-1587-0540-510" },
+      { name: "عامر ",  sensitivity: "1-7706-7711-1907-5233-800", controls: "1-7706-7638-7063-4774-502" },
+      { name: "ماركو",  sensitivity: "1-7545-6953-1084-9247-621", controls: "حساسيه فقط" },
+      { name: "🔥جوكس ",  sensitivity: "1-7706-7472-5990-9050-192", controls: "" },
+      { name: "❤️‍🔥 SK.BODY",  sensitivity: "1-7545-6889-7990-9126-015", controls: "" },
+      { name: "حساسية برلين ❤️‍🔥",  sensitivity: "1-7545-7108-1746-3773-975", controls: "" }
+    ];
+
+    function buildPlayersData() {
+      const totalSlots = 30;
+      const list = BASE_PLAYERS.map((p) => ({ ...p }));
+      try {
+        const savedExtra = JSON.parse(localStorage.getItem(EXTRA_KEY) || "[]");
+        if (Array.isArray(savedExtra)) {
+          savedExtra.forEach((item) => {
+            if (list.length < totalSlots && item && typeof item.name === "string") {
+              list.push({
+                name: item.name.trim(),
+                sensitivity: String(item.sensitivity || "").trim(),
+                controls: String(item.controls || "").trim()
+              });
+            }
+          });
+        }
+      } catch {}
+      while (list.length < totalSlots) {
+        const num = list.length + 1;
+        list.push({ name: `اسم اللاعب ${num}`, sensitivity: "", controls: "" });
+      }
+      return list;
+    }
+
+    let PLAYERS_DATA = buildPlayersData();
+    let favorites = new Set();
+    let favOnly = false;
+    let filledOnly = false;
+    const copyStore = new Map();
+
+    const grid = document.getElementById("cardsGrid");
+    const searchInput = document.getElementById("searchInput");
+    const favOnlyBtn = document.getElementById("favOnlyBtn");
+    const filledOnlyBtn = document.getElementById("filledOnlyBtn");
+    const themeBtn = document.getElementById("themeBtn");
+    const sensCount = document.getElementById("sensCount");
+    const ctrlCount = document.getElementById("ctrlCount");
+    const favCounter = document.getElementById("favCounter");
+    const copyHandleBtn = document.getElementById("copyHandleBtn");
+    const submitModal = document.getElementById("submitModal");
+    const openSubmitBtn = document.getElementById("openSubmitBtn");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const submitForm = document.getElementById("submitForm");
+    const sendTelegramSubBtn = document.getElementById("sendTelegramSubBtn");
+
+    try {
+      const savedFavs = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+      if (Array.isArray(savedFavs)) favorites = new Set(savedFavs);
+    } catch {}
+
+    function saveFavorites() {
+      try { localStorage.setItem(FAV_KEY, JSON.stringify([...favorites])); } catch {}
+    }
+
+    function isCodeValue(val) {
+      const trimmed = String(val || "").trim();
+      if (!/^\d+(?:-\d+)*$/.test(trimmed)) return false;
+      return trimmed.replace(/-/g, "").length >= 10;
+    }
+
+    function updateStats() {
+      const s = PLAYERS_DATA.filter((p) => isCodeValue(p.sensitivity)).length;
+      const c = PLAYERS_DATA.filter((p) => isCodeValue(p.controls)).length;
+      sensCount.textContent = `الحساسية: ${s}/${PLAYERS_DATA.length}`;
+      ctrlCount.textContent = `التحكم: ${c}/${PLAYERS_DATA.length}`;
+      favCounter.textContent = `المفضلة: ${favorites.size}`;
+    }
+
+    function applyTheme(isDark) {
+      document.body.classList.toggle("dark", isDark);
+      themeBtn.textContent = isDark ? "الوضع النهاري" : "الوضع الليلي";
+      themeBtn.classList.toggle("active", isDark);
+      try { localStorage.setItem(THEME_KEY, isDark ? "dark" : "light"); } catch {}
+    }
+
+    function setFeedback(btn, label, text, cls) {
+      btn.textContent = text;
+      btn.classList.remove("copied", "error");
+      if (cls) btn.classList.add(cls);
+      clearTimeout(btn._t);
+      btn._t = setTimeout(() => {
+        btn.textContent = label;
+        btn.classList.remove("copied", "error");
+      }, 1400);
+    }
+
+    async function copyText(text, btn, originalLabel) {
+      if (!text) return;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          if (!ok) throw new Error("copy failed");
+        }
+        setFeedback(btn, originalLabel, "تم النسخ ✓", "copied");
+      } catch {
+        setFeedback(btn, originalLabel, "فشل النسخ", "error");
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function getInitial(name) {
+      const clean = String(name || "").replace(/[^\p{L}\p{N}]/gu, "").trim();
+      return clean ? clean[0].toUpperCase() : "P";
+    }
+
+    function renderCodeBlock(label, rawValue, key) {
+      const val = (rawValue || "").trim();
+      const valid = isCodeValue(val);
+      let cls = "empty";
+      let display = "لم يُضف كود بعد";
+
+      if (valid) {
+        cls = "";
+        display = escapeHtml(val);
+        copyStore.set(key, val);
+      } else if (val) {
+        cls = "note";
+        display = escapeHtml(val);
+      }
+
+      return `
+        <div class="code-group">
+          <span class="code-label">${label}</span>
+          <div class="code-row">
+            <div class="code-text ${cls}">${display}</div>
+            <button
+              type="button"
+              class="copy-btn"
+              ${valid ? `data-copy-key="${escapeHtml(key)}" data-label="نسخ"` : "disabled"}
+            >نسخ</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function getHighlightedSlot() {
+      const hash = window.location.hash || "";
+      const match = hash.match(/^#slot-(\d+)$/);
+      return match ? Number(match[1]) : null;
+    }
+
+    function render() {
+      copyStore.clear();
+      const q = searchInput.value.trim().toLowerCase();
+      const highlighted = getHighlightedSlot();
+
+      const filtered = PLAYERS_DATA
+        .map((item, idx) => ({ ...item, index: idx + 1 }))
+        .filter((item) => {
+          const match = item.name.toLowerCase().includes(q) || String(item.index) === q;
+          if (!match) return false;
+          if (favOnly && !favorites.has(item.index)) return false;
+          if (filledOnly && !isCodeValue(item.sensitivity) && !isCodeValue(item.controls)) return false;
+          return true;
+        });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="no-results">لا توجد خانة مطابقة لبحثك.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((player) => {
+        const hasSens = isCodeValue(player.sensitivity);
+        const hasCtrl = isCodeValue(player.controls);
+        const canCopyBoth = hasSens && hasCtrl;
+        const bothKey = `both-${player.index}`;
+        const isFav = favorites.has(player.index);
+
+        if (canCopyBoth) {
+          copyStore.set(bothKey, `الحساسية: ${player.sensitivity.trim()}
+أزرار التحكم: ${player.controls.trim()}`);
+        }
+
+        const reportMsg = encodeURIComponent(
+          `إبلاغ عن كود معطّل في الخانة #${player.index} (${player.name.trim()})`
+        );
+
+        return `
+          <article id="slot-${player.index}" class="card ${!hasSens && !hasCtrl ? "is-empty" : ""} ${highlighted === player.index ? "is-highlighted" : ""}">
+            <div class="card-header">
+              <div class="player-meta">
+                <div class="avatar">${escapeHtml(getInitial(player.name))}</div>
+                <div class="player-name" title="${escapeHtml(player.name)}">${escapeHtml(player.name)}</div>
+              </div>
+              <div class="card-tools">
+                <button type="button" class="icon-btn ${isFav ? "fav" : ""}" data-fav="${player.index}" title="مفضلة">${isFav ? "★" : "☆"}</button>
+                <a class="icon-btn warn" href="https://t.me/${ACCOUNT_HANDLE}?text=${reportMsg}" target="_blank" rel="noopener noreferrer" title="إبلاغ عن كود معطّل">!</a>
+                <span class="slot-num">#${player.index}</span>
+              </div>
+            </div>
+            ${renderCodeBlock("كود الحساسية", player.sensitivity, `s-${player.index}`)}
+            ${renderCodeBlock("كود أزرار التحكم", player.controls, `c-${player.index}`)}
+            <div class="card-footer-actions">
+              <button
+                type="button"
+                class="card-footer-btn"
+                ${canCopyBoth ? `data-copy-key="${bothKey}" data-label="نسخ الكودين معاً"` : "disabled"}
+              >${canCopyBoth ? "نسخ الكودين معاً" : "أزرار التحكم غير متوفرة للدمج"}</button>
+              <button type="button" class="link-btn" data-slot-link="${player.index}">رابط</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-copy-key]").forEach((btn) => {
+        btn.addEventListener("click", () => copyText(copyStore.get(btn.dataset.copyKey), btn, btn.dataset.label || "نسخ"));
+      });
+
+      grid.querySelectorAll("[data-fav]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.fav);
+          if (favorites.has(id)) favorites.delete(id);
+          else favorites.add(id);
+          saveFavorites();
+          updateStats();
+          render();
+        });
+      });
+
+      grid.querySelectorAll("[data-slot-link]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const slot = btn.dataset.slotLink;
+          const url = `${window.location.origin}${window.location.pathname}#slot-${slot}`;
+          copyText(url, btn, "رابط");
+        });
+      });
+    }
+
+    function buildSubmissionText() {
+      const name = document.getElementById("subName").value.trim();
+      const sens = document.getElementById("subSens").value.trim();
+      const ctrl = document.getElementById("subCtrl").value.trim();
+      const note = document.getElementById("subNote").value.trim();
+      return `إضافة كود ببجي:
+الاسم: ${name}
+الحساسية: ${sens || "-"}
+التحكم: ${ctrl || "-"}
+ملاحظة: ${note || "-"}`;
+    }
+
+    openSubmitBtn.addEventListener("click", () => submitModal.classList.add("open"));
+    closeModalBtn.addEventListener("click", () => submitModal.classList.remove("open"));
+    submitModal.addEventListener("click", (e) => {
+      if (e.target === submitModal) submitModal.classList.remove("open");
+    });
+
+    sendTelegramSubBtn.addEventListener("click", () => {
+      const name = document.getElementById("subName").value.trim();
+      if (!name) {
+        alert("اكتب اسم اللاعب أولاً.");
+        return;
+      }
+      const url = `https://t.me/${ACCOUNT_HANDLE}?text=${encodeURIComponent(buildSubmissionText())}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    submitForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("subName").value.trim();
+      const sens = document.getElementById("subSens").value.trim();
+      const ctrl = document.getElementById("subCtrl").value.trim();
+      if (!name) return;
+
+      const emptyIdx = PLAYERS_DATA.findIndex((p) => p.name.startsWith("اسم اللاعب ") && !p.sensitivity && !p.controls);
+      if (emptyIdx === -1) {
+        alert("تم امتلاء جميع الخانات الـ 30! يمكنك إرسال الكود عبر تلجرام للمراجعة.");
+        return;
+      }
+
+      PLAYERS_DATA[emptyIdx] = { name, sensitivity: sens, controls: ctrl };
+      const extra = PLAYERS_DATA.slice(BASE_PLAYERS.length).filter((p) => !p.name.startsWith("اسم اللاعب ") || p.sensitivity || p.controls);
+      try { localStorage.setItem(EXTRA_KEY, JSON.stringify(extra)); } catch {}
+
+      submitForm.reset();
+      submitModal.classList.remove("open");
+      updateStats();
+      render();
+    });
+
+    copyHandleBtn.addEventListener("click", () => copyText(ACCOUNT_HANDLE, copyHandleBtn, "نسخ"));
+    searchInput.addEventListener("input", render);
+
+    favOnlyBtn.addEventListener("click", () => {
+      favOnly = !favOnly;
+      favOnlyBtn.classList.toggle("active", favOnly);
+      render();
+    });
+
+    filledOnlyBtn.addEventListener("click", () => {
+      filledOnly = !filledOnly;
+      filledOnlyBtn.classList.toggle("active", filledOnly);
+      render();
+    });
+
+    themeBtn.addEventListener("click", () => applyTheme(!document.body.classList.contains("dark")));
+
+    window.addEventListener("hashchange", render);
+
+    try { applyTheme(localStorage.getItem(THEME_KEY) === "dark"); } catch { applyTheme(false); }
+
+    updateStats();
+    render();
+  </script>
+</body>
+</html>
