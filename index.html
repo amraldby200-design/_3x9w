@@ -51,22 +51,44 @@
       line-height: 1.5;
     }
 
-    button,
-    .pill-btn,
-    .act-btn,
-    .mode-tab,
-    .seg-btn,
-    .sub-tab {
+    button, .pill-btn, .act-btn, .mode-tab, .seg-btn, .sub-tab {
       font-family: inherit;
       line-height: 1.25;
       white-space: nowrap;
       flex-shrink: 0;
     }
 
+    .pill-btn, .act-btn, .mode-tab, .seg-btn, .sub-tab, .step-btn, .side-item {
+      position: relative;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .pill-btn:hover, .act-btn:hover, .mode-tab:hover, .seg-btn:hover, .sub-tab:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.16);
+    }
+    .pill-btn.primary, .act-btn.copy, .sub-tab.active {
+      background: linear-gradient(135deg, #06b6d4 0%, #2563eb 55%, #8b5cf6 100%) !important;
+      color: #fff !important;
+      border-color: rgba(125, 211, 252, 0.65) !important;
+      box-shadow: 0 4px 18px rgba(59, 130, 246, 0.35);
+    }
+    .glyph {
+      display: inline-grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.22), rgba(139, 92, 246, 0.28));
+      border: 1px solid rgba(125, 211, 252, 0.4);
+      color: #67e8f9;
+      line-height: 1;
+    }
+    body.light .glyph { color: #0369a1; background: rgba(37, 99, 235, 0.12); }
+
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
+      position: sticky; top: 0; z-index: 50;
       background: rgba(11, 15, 23, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
@@ -74,300 +96,202 @@
     }
     body.light .topbar { background: rgba(255, 255, 255, 0.96); }
 
-    .topbar-inner,
-    .banner-strip,
-    .sub-tabs,
-    .wrap,
-    .bottom-inner {
-      max-width: 1360px;
-    }
-
-    .topbar-inner {
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
+    .topbar-inner, .banner-strip, .welcome-box, .sub-tabs, .wrap, .bottom-inner { max-width: 1360px; }
+    .topbar-inner { margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 
     .brand-box { display: flex; align-items: center; gap: 10px; }
     .brand-icon {
-      width: 34px; height: 34px; border-radius: 9px;
-      background: linear-gradient(135deg, #06b6d4, #2563eb);
+      width: 34px; height: 34px; border-radius: 11px;
+      background: linear-gradient(135deg, #06b6d4, #2563eb, #8b5cf6);
       color: #fff; font-weight: 800; display: grid; place-items: center;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
     }
     .brand-title { font-size: 0.95rem; font-weight: 800; line-height: 1.1; }
     .brand-sub { font-size: 0.68rem; color: #38bdf8; letter-spacing: 0.08em; font-weight: 700; }
 
-    .top-controls {
-      display: flex;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
-      max-width: 100%;
-      gap: 6px;
-      align-items: center;
-    }
+    .top-controls { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; gap: 6px; align-items: center; }
     .top-controls::-webkit-scrollbar { display: none; }
 
     .pill-btn {
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-      color: var(--text);
-      min-height: 32px;
-      padding: 5px 10px;
-      border-radius: 8px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+      border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+      min-height: 32px; padding: 5px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
     }
     .pill-btn:hover { border-color: var(--accent-bright); }
-    .pill-btn.active, .pill-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
     .pill-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .banner-strip {
       margin: 6px auto 0;
       background: linear-gradient(90deg, rgba(245, 158, 11, 0.18), rgba(37, 99, 235, 0.16));
-      border: 1px solid rgba(245, 158, 11, 0.5);
-      border-radius: 10px;
-      padding: 7px 12px;
-      font-size: 0.77rem;
-      font-weight: 700;
-      color: #fbbf24;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 6px;
+      border: 1px solid rgba(245, 158, 11, 0.5); border-radius: 10px;
+      padding: 7px 12px; font-size: 0.77rem; font-weight: 700; color: #fbbf24;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px;
     }
     body.light .banner-strip { color: #92400e; }
 
-    .sub-tabs {
+    .welcome-box {
       margin: 6px auto 0;
+      background: linear-gradient(120deg, rgba(6, 182, 212, 0.14), rgba(37, 99, 235, 0.16), rgba(139, 92, 246, 0.16));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 12px;
+      padding: 9px 14px;
       display: flex;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
-      gap: 6px;
-      padding-bottom: 2px;
-    }
-    .sub-tabs::-webkit-scrollbar { display: none; }
-
-    .sub-tab {
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--muted);
-      min-height: 32px;
-      padding: 5px 11px;
-      border-radius: 8px;
-      font-size: 0.74rem;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
       font-weight: 700;
-      cursor: pointer;
     }
-    .sub-tab.active {
-      background: var(--panel-2);
+    .welcome-text { color: var(--text); flex: 1; min-width: 260px; }
+    .welcome-badge {
+      background: linear-gradient(135deg, #06b6d4, #8b5cf6);
       color: #fff;
-      border-color: var(--accent-bright);
-      box-shadow: inset 0 -2px 0 var(--accent-bright);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35);
     }
-    body.light .sub-tab.active { color: var(--accent); }
 
-    .wrap {
-      min-width: 1024px;
-      margin: 12px auto 0;
-      padding: 0 12px;
+    .sub-tabs { margin: 6px auto 0; display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 6px; padding-bottom: 2px; }
+    .sub-tabs::-webkit-scrollbar { display: none; }
+    .sub-tab {
+      border: 1px solid var(--border); background: var(--panel); color: var(--muted);
+      min-height: 32px; padding: 5px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
     }
+
+    .wrap { min-width: 1024px; margin: 12px auto 0; padding: 0 12px; }
     .page-sec { display: none; }
     .page-sec.active { display: block; }
 
-    .workbench {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 210px;
-      gap: 10px;
-      align-items: start;
-    }
-
-    .main-pane {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
+    .workbench { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 10px; align-items: start; }
+    .main-pane { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
 
     .pane-header, .sub-mode-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      background: var(--panel-2);
-      border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 8px 12px; background: var(--panel-2); border-bottom: 1px solid var(--border);
     }
 
-    .mode-tabs, .seg-group {
-      display: flex;
-      gap: 6px;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
-      max-width: 100%;
-    }
+    .mode-tabs, .seg-group { display: flex; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
     .mode-tabs::-webkit-scrollbar, .seg-group::-webkit-scrollbar { display: none; }
-
     .mode-tab, .seg-btn {
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--text);
-      min-height: 30px;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      cursor: pointer;
+      border: 1px solid var(--border); background: var(--panel); color: var(--text);
+      min-height: 30px; padding: 4px 11px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
     }
     .mode-tab.active, .seg-btn.active { background: #e2e8f0; color: #0f172a; border-color: #e2e8f0; }
 
     .ai-tools-bar {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(160px, 1fr));
-      gap: 6px;
-      padding: 8px 10px;
-      background: var(--panel-2);
-      border-bottom: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, minmax(160px, 1fr)); gap: 6px;
+      padding: 8px 10px; background: var(--panel-2); border-bottom: 1px solid var(--border);
     }
+    .ai-tools-bar.hidden { display: none; }
     .ai-tools-bar select, .ai-tools-bar input {
-      width: 100%;
-      padding: 7px 9px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.78rem;
+      width: 100%; padding: 7px 9px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--panel); color: var(--text); font-family: inherit; font-size: 0.78rem;
     }
 
-    /* تصغير قسم تعديل الحساسية وتنسيق مكتبي مدمج */
-    .sec-banner {
+    .vault-panel {
+      padding: 10px 12px;
+      background: linear-gradient(180deg, rgba(37, 99, 235, 0.08), rgba(15, 23, 42, 0.25));
+      border-bottom: 1px solid var(--border);
+    }
+    .vault-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .vault-filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .filter-chip {
+      border: 1px solid var(--border); background: var(--panel); color: var(--muted);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; transition: all 0.16s ease;
+    }
+    .filter-chip.active {
+      background: linear-gradient(135deg, #06b6d4, #2563eb);
+      color: #fff; border-color: transparent;
+      box-shadow: 0 3px 12px rgba(6, 182, 212, 0.3);
+    }
+    .vault-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 7px;
+      max-height: 255px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+    .sens-slot-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 9px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 5px 10px;
-      background: rgba(37, 99, 235, 0.14);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      font-weight: 800;
-      font-size: 0.76rem;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      text-align: right;
+      transition: all 0.16s ease;
     }
-    .sec-sub {
-      padding: 2px 10px 3px;
-      font-size: 0.68rem;
-      color: var(--gold);
-      background: rgba(245, 158, 11, 0.06);
-      border-bottom: 1px solid var(--border);
+    .sens-slot-card:hover { border-color: #38bdf8; transform: translateY(-1px); }
+    .sens-slot-card.active {
+      border-color: #38bdf8;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.18), rgba(139, 92, 246, 0.16));
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.5);
     }
+    .slot-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; font-weight: 800; }
+    .slot-num { color: #38bdf8; }
+    .slot-type { font-size: 0.64rem; padding: 1px 6px; border-radius: 999px; background: var(--panel-2); color: var(--muted); }
+    .slot-title { font-size: 0.72rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .slot-actions { display: flex; gap: 4px; }
+    .slot-btn {
+      flex: 1; border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+      border-radius: 7px; padding: 3px 6px; font-size: 0.66rem; font-weight: 800; cursor: pointer; font-family: inherit;
+    }
+    .slot-btn.apply { background: rgba(37, 99, 235, 0.25); border-color: rgba(59, 130, 246, 0.5); color: #93c5fd; }
+
+    .sec-banner {
+      display: flex; justify-content: space-between; align-items: center; padding: 5px 10px;
+      background: rgba(37, 99, 235, 0.14); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      font-weight: 800; font-size: 0.76rem;
+    }
+    .sec-sub { padding: 2px 10px 3px; font-size: 0.68rem; color: var(--gold); background: rgba(245, 158, 11, 0.06); border-bottom: 1px solid var(--border); }
 
     .sens-row {
-      display: grid;
-      grid-template-columns: 225px 56px 26px 190px 26px;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      padding: 3px 10px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      display: grid; grid-template-columns: 225px 56px 26px 190px 26px; justify-content: space-between; align-items: center;
+      gap: 6px; padding: 3px 10px; border-bottom: 1px solid rgba(148, 163, 184, 0.14);
     }
     .sens-label { font-size: 0.72rem; font-weight: 700; direction: ltr; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .sens-delta { font-size: 0.62rem; color: #38bdf8; margin-left: 4px; font-weight: 800; }
 
-    .val-badge {
-      text-align: center;
-      font-family: ui-monospace, monospace;
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 2px 4px;
-      border-radius: 6px;
-      direction: ltr;
-    }
+    .val-badge { text-align: center; font-family: ui-monospace, monospace; font-size: 0.7rem; font-weight: 800; padding: 2px 4px; border-radius: 6px; direction: ltr; }
     .val-badge.blue { background: var(--blue-bg); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.45); }
     .val-badge.gold { background: var(--gold-bg); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); }
 
-    .step-btn {
-      width: 24px; height: 24px; border-radius: 5px;
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-      color: var(--text);
-      font-size: 0.75rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    .step-btn { width: 24px; height: 24px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); font-size: 0.75rem; font-weight: 800; cursor: pointer; }
     .step-btn:hover { background: var(--accent); color: #fff; }
-    .sens-row input[type="range"] { width: 190px; height: 12px; accent-color: #cbd5e1; cursor: pointer; }
+    .sens-row input[type="range"] { width: 190px; height: 12px; accent-color: #38bdf8; cursor: pointer; }
 
-    .toggle-pill { display: inline-flex; border: 1px solid var(--border); border-radius: 7px; overflow: hidden; direction: ltr; }
-    .toggle-pill button { border: none; padding: 3px 9px; font-size: 0.7rem; font-weight: 800; cursor: pointer; background: var(--panel); color: var(--muted); }
-    .toggle-pill button.active { background: #e2e8f0; color: #0f172a; }
+    .toggle-pill { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; direction: ltr; }
+    .toggle-pill button { border: none; padding: 3px 10px; font-size: 0.7rem; font-weight: 800; cursor: pointer; background: var(--panel); color: var(--muted); }
+    .toggle-pill button.active { background: linear-gradient(135deg, #06b6d4, #2563eb); color: #fff; }
 
-    .sidebar {
-      background: var(--sidebar);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 10px;
-      position: sticky;
-      top: 116px;
-    }
+    .sidebar { background: var(--sidebar); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; position: sticky; top: 146px; }
     .sidebar-top { display: flex; justify-content: space-between; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--border); font-weight: 800; font-size: 0.86rem; }
-    .side-item {
-      width: 100%; border: none; background: transparent; color: var(--muted);
-      padding: 8px 10px; text-align: right; font-family: inherit; font-size: 0.76rem; font-weight: 800;
-      cursor: pointer; border-radius: 7px; margin-bottom: 2px;
-    }
-    .side-item.active { background: #e2e8f0; color: #0f172a; }
+    .side-item { width: 100%; border: none; background: transparent; color: var(--muted); padding: 8px 10px; text-align: right; font-family: inherit; font-size: 0.76rem; font-weight: 800; cursor: pointer; border-radius: 9px; margin-bottom: 2px; }
+    .side-item.active { background: linear-gradient(135deg, #06b6d4, #2563eb); color: #fff; }
 
-    .drawer-box {
-      margin-top: 12px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-    }
-    .report-pre {
-      background: #070b12;
-      color: #dbeafe;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      font-family: ui-monospace, monospace;
-      font-size: 0.75rem;
-      white-space: pre-wrap;
-      direction: ltr;
-      text-align: left;
-      max-height: 300px;
-      overflow-y: auto;
-    }
+    .drawer-box { margin-top: 12px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+    .report-pre { background: #070b12; color: #dbeafe; border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-family: ui-monospace, monospace; font-size: 0.75rem; white-space: pre-wrap; direction: ltr; text-align: left; max-height: 300px; overflow-y: auto; }
 
-    .bottom-bar {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
-      background: rgba(11, 15, 23, 0.96); backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border); padding: 6px 10px;
-    }
+    .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 45; background: rgba(11, 15, 23, 0.96); backdrop-filter: blur(10px); border-top: 1px solid var(--border); padding: 6px 10px; }
     body.light .bottom-bar { background: rgba(255, 255, 255, 0.96); }
     .bottom-inner { margin: 0 auto; display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 8px; }
     #autoSaveStatus { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 210px; font-size: 0.72rem; color: var(--muted); font-weight: 700; }
     .bottom-btns { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 6px; flex: 1; justify-content: flex-end; }
     .bottom-btns::-webkit-scrollbar { display: none; }
-    .act-btn {
-      border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
-      min-height: 32px; padding: 5px 10px; border-radius: 7px; font-size: 0.72rem; font-weight: 800; cursor: pointer;
-    }
-    .act-btn.copy { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .act-btn { border: 1px solid var(--border); background: var(--panel-2); color: var(--text); min-height: 32px; padding: 5px 11px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
 
     .card-panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 12px; }
-    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 9px; scroll-margin-top: 130px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 9px; scroll-margin-top: 150px; }
     .card.highlight { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35); }
     .card .pill-btn { min-height: 28px; padding: 3px 8px; font-size: 0.7rem; }
     .player-name { font-weight: 800; display: inline-flex; align-items: center; gap: 4px; }
@@ -377,9 +301,25 @@
     .code-row { display: flex; gap: 6px; align-items: center; background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; }
     .code-val { flex: 1; font-family: ui-monospace, monospace; font-size: 0.79rem; direction: ltr; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+    .deco-controls { display: grid; grid-template-columns: 2fr repeat(3, minmax(140px, 1fr)); gap: 8px; margin-top: 10px; }
+    .deco-input, .deco-select {
+      width: 100%; padding: 9px 12px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--text); font-family: inherit; font-size: 0.84rem;
+    }
+    .deco-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 10px; }
+    .deco-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; display: flex; flex-direction: column; gap: 8px; }
+    .deco-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 0.72rem; color: var(--muted); font-weight: 700; }
+    .deco-out { background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 0.92rem; font-weight: 800; word-break: break-word; min-height: 40px; display: flex; align-items: center; }
+    .deco-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .unicode-cats { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; align-items: center; }
+    .unicode-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 6px; max-height: 360px; overflow-y: auto; padding: 4px; }
+    .uni-btn { border: 1px solid var(--border); background: var(--panel-2); color: var(--text); border-radius: 8px; min-height: 40px; font-size: 1.02rem; cursor: pointer; display: grid; place-items: center; }
+    .uni-btn:hover { border-color: var(--accent-bright); background: var(--blue-bg); }
+    .unicode-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+
     .scope-pills { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; direction: ltr; justify-content: flex-end; }
     .scope-pill { border: 1px solid var(--border); background: var(--panel-2); color: var(--text); padding: 6px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
-    .scope-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .scope-pill.active { background: linear-gradient(135deg, #06b6d4, #2563eb); color: #fff; border-color: transparent; }
     .symptom-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin: 10px 0; }
     .symptom-btn { border: 1px solid var(--border); background: var(--panel-2); color: var(--text); border-radius: 12px; padding: 11px; text-align: right; cursor: pointer; font-family: inherit; }
     .symptom-btn strong { display: block; font-size: 0.86rem; }
@@ -395,21 +335,10 @@
     .owner-box .pill-btn { width: 100%; justify-content: center; min-height: 34px; }
 
     .toast {
-      position: fixed;
-      bottom: 68px;
-      left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      background: #0f172a;
-      color: #f8fafc;
-      border: 1px solid var(--accent-bright);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.2s ease;
-      z-index: 120;
+      position: fixed; bottom: 68px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: #0f172a; color: #f8fafc; border: 1px solid var(--accent-bright);
+      padding: 8px 16px; border-radius: 999px; font-size: 0.82rem; font-weight: 800;
+      opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 120;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -417,37 +346,16 @@
     .modal-backdrop.open { display: flex; }
     .modal { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; width: 100%; max-width: 440px; padding: 18px; }
     .contact-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-top: 9px; }
-    .masked-email { background: linear-gradient(90deg, var(--text) 45%, transparent 100%); -webkit-background-clip: text; color: var(--text); direction: ltr; display: inline-block; }
+    .masked-email { background: linear-gradient(90deg, var(--text) 45%, transparent 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; direction: ltr; display: inline-block; }
 
-    /* تنسيق الهاتف عند التبديل اليدوي */
-    body.mobile-layout .wrap {
-      min-width: 0;
-      max-width: 100%;
-      padding: 0 8px;
-    }
-    body.mobile-layout .workbench,
-    body.mobile-layout .bottom-cards {
-      grid-template-columns: 1fr;
-    }
-    body.mobile-layout .sidebar {
-      position: static;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    body.mobile-layout .wrap { min-width: 0; max-width: 100%; padding: 0 8px; }
+    body.mobile-layout .workbench, body.mobile-layout .bottom-cards, body.mobile-layout .deco-controls { grid-template-columns: 1fr; }
+    body.mobile-layout .sidebar { position: static; display: flex; flex-wrap: wrap; gap: 6px; }
     body.mobile-layout .sidebar-top { width: 100%; }
     body.mobile-layout .side-item { width: auto; }
     body.mobile-layout .ai-tools-bar { grid-template-columns: 1fr 1fr; }
-    body.mobile-layout .sens-row {
-      grid-template-columns: 1fr 54px 26px 26px;
-      gap: 5px;
-      padding: 4px 8px;
-    }
-    body.mobile-layout .sens-row input[type="range"] {
-      grid-column: 1 / -1;
-      width: 100%;
-      height: 14px;
-    }
+    body.mobile-layout .sens-row { grid-template-columns: 1fr 54px 26px 26px; gap: 5px; padding: 4px 8px; }
+    body.mobile-layout .sens-row input[type="range"] { grid-column: 1 / -1; width: 100%; height: 14px; }
     body.mobile-layout .symptom-grid { grid-template-columns: 1fr; }
     body.mobile-layout #autoSaveStatus { display: none; }
 
@@ -460,17 +368,17 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-box">
-        <div class="brand-icon">S</div>
+        <div class="brand-icon">◈</div>
         <div>
           <div class="brand-title">Sensitivity</div>
           <div class="brand-sub">GENERATOR PRO</div>
         </div>
       </div>
       <div class="top-controls">
-        <button type="button" class="pill-btn" id="layoutToggleBtn">📱 هاتف</button>
-        <button type="button" class="pill-btn" id="ownerToggleBtn">🔐 وضع المشرف</button>
-        <button type="button" class="pill-btn primary" id="openContactModalBtn">📞 التواصل مع المشرف</button>
-        <button type="button" class="pill-btn" id="themeBtn">الوضع النهاري</button>
+        <button type="button" class="pill-btn" id="layoutToggleBtn"><span class="glyph">◫</span> هاتف</button>
+        <button type="button" class="pill-btn" id="ownerToggleBtn"><span class="glyph">⚿</span> وضع المشرف</button>
+        <button type="button" class="pill-btn primary" id="openContactModalBtn"><span class="glyph">✦</span> التواصل مع المشرف</button>
+        <button type="button" class="pill-btn" id="themeBtn"><span class="glyph">◐</span> الوضع النهاري</button>
       </div>
     </div>
 
@@ -479,11 +387,19 @@
       <span id="dataSourceBadge">تنبيه: تحديثات ببجي الكبرى قد تتطلب ضبطاً طفيفاً • حفظ تلقائي مفعّل</span>
     </div>
 
+    <div class="welcome-box">
+      <div class="welcome-text">
+        «أهلاً بك في منصتك المتكاملة لاحتراف ببجي موبايل! 🎮 كل ما تحتاجه للسيطرة على الساحة في مكان واحد: أكواد أشهر اللاعبين، مولد حساسية ذكي، مركز ضبط الإيم لكل سكوب، وأداة زخرفة الأسماء والنصوص باحترافية. ابدأ الآن وارفع مستواك!»
+      </div>
+      <span class="welcome-badge">✦ احترف مع عامر</span>
+    </div>
+
     <div class="sub-tabs">
-      <button type="button" class="sub-tab active" data-tab="aiPage">⚡ مولد الحساسيات (32)</button>
-      <button type="button" class="sub-tab" data-tab="mainPage">🎮 أكواد اللاعبين (20)</button>
-      <button type="button" class="sub-tab" data-tab="calibPage">🎯 الضبط بعد الاختبار</button>
-      <button type="button" class="sub-tab" data-tab="followersPage">➕ أضف كودك / المتابعين</button>
+      <button type="button" class="sub-tab active" data-tab="aiPage"><span class="glyph">⚡</span> مولد الحساسيات (100)</button>
+      <button type="button" class="sub-tab" data-tab="mainPage"><span class="glyph">◈</span> أكواد اللاعبين (20)</button>
+      <button type="button" class="sub-tab" data-tab="decoPage"><span class="glyph">❖</span> زخرفة أسماء ببجي + يونيكود</button>
+      <button type="button" class="sub-tab" data-tab="calibPage"><span class="glyph">⌖</span> الضبط بعد الاختبار</button>
+      <button type="button" class="sub-tab" data-tab="followersPage"><span class="glyph">＋</span> أضف كودك / المتابعين</button>
     </div>
   </header>
 
@@ -493,13 +409,13 @@
         <div class="main-pane">
           <div class="pane-header">
             <div class="mode-tabs">
-              <button type="button" class="mode-tab active" data-mode="basic">BASIC SETTINGS</button>
-              <button type="button" class="mode-tab" data-mode="advanced">ADVANCED SETTINGS</button>
+              <button type="button" class="mode-tab" data-mode="basic"><span class="glyph">◔</span> BASIC SETTINGS</button>
+              <button type="button" class="mode-tab active" data-mode="advanced"><span class="glyph">◈</span> ADVANCED SETTINGS</button>
             </div>
-            <span style="font-size:0.78rem; color:var(--muted);" id="activePresetLabel">البروفايل: حساسية لاعبي البطولات</span>
+            <span style="font-size:0.78rem; color:var(--muted);" id="activePresetLabel">البروفايل: #1 — مرتفعة • مواجهات قريبة • جيروسكوب</span>
           </div>
 
-          <div class="ai-tools-bar">
+          <div class="ai-tools-bar" id="aiToolsBar">
             <select id="presetSelect"></select>
             <select id="deviceConvertSelect">
               <option value="1.0">تحويل الجهاز: قياسي (100%)</option>
@@ -521,15 +437,31 @@
             </select>
           </div>
 
+          <div class="vault-panel">
+            <div class="vault-top">
+              <div class="vault-filters" id="sensCategoryFilters">
+                <button type="button" class="filter-chip active" data-cat="all">الكل (100)</button>
+                <button type="button" class="filter-chip" data-cat="high">▲ مرتفعة</button>
+                <button type="button" class="filter-chip" data-cat="low">▼ منخفضة</button>
+                <button type="button" class="filter-chip" data-cat="close">⚔ مواجهات قريبة</button>
+                <button type="button" class="filter-chip" data-cat="far">⌖ مواجهات بعيدة</button>
+                <button type="button" class="filter-chip" data-cat="gyro">◎ جيروسكوب</button>
+                <button type="button" class="filter-chip" data-cat="nogyro">○ بدون جيروسكوب</button>
+              </div>
+              <span class="pill-btn" id="vaultCountBadge" style="min-height:26px;padding:2px 9px;font-size:0.7rem;">المعروض: 100 / 100</span>
+            </div>
+            <div class="vault-grid" id="sensVaultGrid"></div>
+          </div>
+
           <div class="sub-mode-row">
             <div class="seg-group">
-              <button type="button" class="seg-btn active" id="tabLensBtn">LENS</button>
-              <button type="button" class="seg-btn" id="tabGyroBtn">GYROSCOPE</button>
-              <button type="button" class="seg-btn" id="compareBtn">⚖️ مقارنة قبل/بعد</button>
-              <button type="button" class="seg-btn" id="exportJsonBtn">⬇️ تصدير JSON</button>
-              <label class="seg-btn" style="cursor:pointer;">⬆️ استيراد JSON <input type="file" id="importJsonInput" accept=".json" hidden /></label>
+              <button type="button" class="seg-btn active" id="tabLensBtn"><span class="glyph">◎</span> LENS</button>
+              <button type="button" class="seg-btn" id="tabGyroBtn"><span class="glyph">↻</span> GYROSCOPE</button>
+              <button type="button" class="seg-btn" id="compareBtn"><span class="glyph">⇄</span> مقارنة قبل/بعد</button>
+              <button type="button" class="seg-btn" id="exportJsonBtn"><span class="glyph">↓</span> تصدير JSON</button>
+              <label class="seg-btn" style="cursor:pointer;"><span class="glyph">↑</span> استيراد JSON <input type="file" id="importJsonInput" accept=".json" hidden /></label>
             </div>
-            <button type="button" class="pill-btn" id="resetAllBtn">↺ استعادة الافتراضي</button>
+            <button type="button" class="pill-btn" id="resetAllBtn"><span class="glyph">↺</span> استعادة الافتراضي</button>
           </div>
 
           <div class="sec-banner"><span id="primarySecTitle">Camera Sensitivity</span><span>?</span></div>
@@ -586,11 +518,11 @@
           </select>
           <span class="pill-btn" id="sensCount">الحساسية: 0/20</span>
           <span class="pill-btn" id="ctrlCount">التحكم: 0/20</span>
-          <button type="button" class="pill-btn" id="filledOnlyBtn">المعبأة فقط</button>
+          <button type="button" class="pill-btn" id="filledOnlyBtn"><span class="glyph">✓</span> المعبأة فقط</button>
         </div>
 
         <div class="owner-box" id="ownerEditBox">
-          <input id="editSlotNum" type="number" min="1" max="20" placeholder="رقم الخانة (1-20)" style="padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--panel);color:var(--text);font-family:inherit;" />
+          <input id="editSlotNum" type="number" min="1" max="20" value="1" placeholder="رقم الخانة (1-20)" style="padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--panel);color:var(--text);font-family:inherit;" />
           <input id="editName" placeholder="اسم اللاعب (يُضاف 🔥 تلقائياً)" style="padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--panel);color:var(--text);font-family:inherit;" />
           <input id="editFps" placeholder="الفريمات/الجهاز (مثال: 90 FPS)" style="padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--panel);color:var(--text);font-family:inherit;" />
           <input id="editSens" placeholder="كود الحساسية" style="padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--panel);color:var(--text);font-family:inherit;" />
@@ -607,6 +539,68 @@
         </div>
       </div>
       <div class="grid" id="cardsGrid"></div>
+    </section>
+
+    <section id="decoPage" class="page-sec">
+      <div class="card-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <h2>✍️ زخرفة أسماء ببجي — جميع الأنواع ورموز اليونيكود</h2>
+            <p style="font-size:0.84rem; color:var(--muted);">اكتب اسمك أو كلانك، اختر نمط الزخرفة أو إطاراً جاهزاً، وانسخ بنقرة واحدة أو أضف الرموز مباشرة.</p>
+          </div>
+          <span class="pill-btn" id="decoCountBadge">الأنماط: 0</span>
+        </div>
+
+        <div class="deco-controls">
+          <input id="decoInput" class="deco-input" value="AMER ROK" placeholder="اكتب اسم اللاعب أو الكلان (عربي / إنجليزي / أرقام)..." />
+          <select id="decoCatFilter" class="deco-select">
+            <option value="all">كل أنواع الزخرفة</option>
+            <option value="pro">بطولات وكلانات</option>
+            <option value="arabic">زخرفة عربية</option>
+            <option value="latin">حروف لاتينية مميزة</option>
+            <option value="frames">إطارات وأقواس</option>
+            <option value="effects">تشكيل وحركات يونيكود</option>
+          </select>
+          <select id="decoFrameSelect" class="deco-select">
+            <option value="none">بدون إطار إضافي</option>
+            <option value="⚔|⚔">⚔ ... ⚔</option>
+            <option value="亗|亗">亗 ... 亗</option>
+            <option value="『|』">『 ... 』</option>
+            <option value="꧁|꧂">꧁ ... ꧂</option>
+            <option value="༺|༻">༺ ... ༻</option>
+            <option value="【|】">【 ... 】</option>
+            <option value="♛|♛">♛ ... ♛</option>
+            <option value="ッ|ッ">ッ ... ッ</option>
+            <option value="么|么">么 ... 么</option>
+            <option value="彡|彡">彡 ... 彡</option>
+          </select>
+          <button type="button" class="pill-btn primary" id="randomDecoBtn"><span class="glyph">◈</span> زخرفة عشوائية</button>
+        </div>
+      </div>
+
+      <div class="deco-grid" id="decoGrid"></div>
+
+      <div class="card-panel" style="margin-top:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <h3>🔣 مكتبة رموز اليونيكود الكاملة لببجي</h3>
+            <span style="font-size:0.78rem; color:var(--muted);" id="unicodeCountBadge">الرموز: 0</span>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <input id="unicodeSearchInput" class="deco-input" style="width:200px; padding:6px 10px;" placeholder="بحث عن رمز..." />
+            <button type="button" class="pill-btn" id="clearUniBarBtn">مسح شريط الرموز</button>
+          </div>
+        </div>
+
+        <div class="unicode-cats" id="unicodeCats"></div>
+        <div class="unicode-grid" id="unicodeGrid"></div>
+
+        <div class="unicode-bar">
+          <input id="uniComposeInput" class="deco-input" style="flex:1; min-width:220px;" placeholder="شريط تجميع الرموز والاسم..." />
+          <button type="button" class="pill-btn primary" id="copyUniComposeBtn">نسخ الشريط</button>
+          <button type="button" class="pill-btn" id="sendUniToNameBtn">إرسال إلى حقل الزخرفة</button>
+        </div>
+      </div>
     </section>
 
     <section id="calibPage" class="page-sec">
@@ -628,11 +622,12 @@
           <button type="button" class="symptom-btn" data-symptom="recoil_fine"><strong>اهتزاز خفيف</strong><span>-4 ADS Gyro</span></button>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="pill-btn primary" id="markScopeDoneBtn">✓ ممتاز، المنظار التالي</button>
-          <button type="button" class="pill-btn" id="undoCalibBtn">↩ تراجع</button>
-          <button type="button" class="pill-btn" id="goAiFromCalibBtn">⚡ العودة للمولد</button>
+          <button type="button" class="pill-btn primary" id="markScopeDoneBtn"><span class="glyph">✓</span> ممتاز، المنظار التالي</button>
+          <button type="button" class="pill-btn" id="undoCalibBtn"><span class="glyph">↩</span> تراجع</button>
+          <button type="button" class="pill-btn" id="goAiFromCalibBtn"><span class="glyph">⚡</span> العودة للمولد</button>
         </div>
         <div id="calibDiffNote" style="margin-top:10px; font-size:0.84rem; color:#38bdf8; font-weight:700;"></div>
+        <div id="calibManualRows" style="margin-top:12px; border:1px solid var(--border); border-radius:10px; overflow:hidden; background:var(--panel-2);"></div>
       </div>
 
       <div class="bottom-cards">
@@ -661,9 +656,9 @@
           <input id="subCtrl" placeholder="كود التحكم (اختياري)" style="padding:8px 10px; border-radius:8px; border:1px solid var(--border); background:var(--panel-2); color:var(--text); font-family:inherit;" />
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
-          <button type="button" class="pill-btn primary" id="sendWaBtn">إرسال عبر واتساب</button>
-          <a class="pill-btn" href="https://t.me/UP_ROK" target="_blank" rel="noopener noreferrer">تيليجرام: @UP_ROK</a>
-          <a class="pill-btn" href="mailto:Amraldby0@gmail.com">إيميل: Amr•••••@gmail.com</a>
+          <button type="button" class="pill-btn primary" id="sendWaBtn"><span class="glyph">↗</span> إرسال عبر واتساب</button>
+          <a class="pill-btn" href="https://t.me/UP_ROK" target="_blank" rel="noopener noreferrer"><span class="glyph">❖</span> تيليجرام: @UP_ROK</a>
+          <a class="pill-btn" href="mailto:Amraldby0@gmail.com"><span class="glyph">✉</span> إيميل: Amr•••••@gmail.com</a>
         </div>
       </div>
       <div class="grid" id="followersGrid"></div>
@@ -674,10 +669,10 @@
     <div class="bottom-inner">
       <span id="autoSaveStatus">احتفظ بهذه الإعدادات • محفوظ تلقائياً ✓</span>
       <div class="bottom-btns">
-        <button type="button" class="act-btn copy" id="copyBtn">📋 نسخ</button>
-        <button type="button" class="act-btn" id="savePngBtn">💾 حفظ كصورة</button>
-        <button type="button" class="act-btn" id="shareBtn">↗ مشاركة</button>
-        <button type="button" class="act-btn" id="saveLocalBtn">⭐ حفظ في حسابي</button>
+        <button type="button" class="act-btn copy" id="copyBtn"><span class="glyph">❐</span> نسخ</button>
+        <button type="button" class="act-btn" id="savePngBtn"><span class="glyph">◫</span> حفظ كصورة</button>
+        <button type="button" class="act-btn" id="shareBtn"><span class="glyph">↗</span> مشاركة</button>
+        <button type="button" class="act-btn" id="saveLocalBtn"><span class="glyph">✦</span> حفظ في حسابي</button>
       </div>
     </div>
   </div>
@@ -705,8 +700,8 @@
   <script>
     const OWNER_EMAIL = "Amraldby0@gmail.com";
     const OWNER_PIN = "5869362171";
-    const DRAFT_KEY = "sensiai_draft_v9";
-    const SAVED_KEY = "sensiai_saved_v9";
+    const DRAFT_KEY = "sensiai_draft_v10";
+    const SAVED_KEY = "sensiai_saved_v10";
     const PLAYERS_KEY = "sensiai_players_v9";
     const LAYOUT_KEY = "sensiai_layout_mode_v1";
 
@@ -732,21 +727,97 @@
     let playersData = DEFAULT_PLAYERS.map(p => ({ ...p }));
     const FOLLOWERS_DATA = Array.from({ length: 6 }, (_, i) => ({ name: `متابع ${i + 1}`, fps: "60 FPS", sensitivity: "", controls: "", verified: false, gyro: "gyro" }));
 
-    const AI_PRESETS = Array.from({ length: 32 }, (_, i) => {
+    const CAT_NAMES = {
+      high: "مرتفعة",
+      low: "منخفضة",
+      close: "مواجهات قريبة",
+      far: "مواجهات بعيدة",
+      gyro: "جيروسكوب",
+      nogyro: "بدون جيروسكوب"
+    };
+
+    const AI_PRESETS = Array.from({ length: 100 }, (_, i) => {
       const id = i + 1;
-      const isGyro = id <= 16 || id >= 31;
+      const isGyro = id % 2 === 1;
+      const level = (id % 4 === 1 || id % 4 === 2) ? "high" : "low";
+      const range = (id % 3 === 1) ? "close" : "far";
+      const tags = [level, range, isGyro ? "gyro" : "nogyro"];
+      const mult = (level === "high" ? 1.18 : 0.82) * (range === "close" ? 1.07 : 0.93) * (0.94 + ((id % 7) * 0.02));
+
+      const cam = KEYS.map((_, k) => Math.max(1, Math.min(300, Math.round([145,125,130,115,65,42,30,22,15,11][k] * mult))));
+      const ads = KEYS.map((_, k) => Math.max(1, Math.min(300, Math.round([115,105,112,102,58,39,28,21,16,10][k] * mult))));
+      const gyro = isGyro
+        ? KEYS.map((_, k) => Math.max(1, Math.min(400, Math.round([340,320,330,310,305,270,220,185,155,95][k] * (level === "high" ? 1.08 : 0.86)))))
+        : [1,1,1,1,1,1,1,1,1,1];
+      const adsGyro = isGyro
+        ? KEYS.map((_, k) => Math.max(1, Math.min(400, Math.round([330,315,325,305,300,265,215,180,150,90][k] * (level === "high" ? 1.08 : 0.86)))))
+        : [1,1,1,1,1,1,1,1,1,1];
+
       return {
         id,
-        title: id === 1 ? "حساسية لاعبي البطولات" : (isGyro ? `جيروسكوب AI #${id}` : `بدون جيروسكوب AI #${id}`),
-        cam: isGyro ? [175,110,110,96,58,35,25,17,23,9] : [135,125,130,120,60,40,28,22,15,12],
-        ads: isGyro ? [105,96,105,96,54,36,26,20,24,11] : [128,118,125,116,62,42,30,24,16,12],
-        gyro: isGyro ? [309,309,309,309,299,278,201,181,210,81] : [1,1,1,1,1,1,1,1,1,1],
-        adsGyro: isGyro ? [309,309,309,309,299,278,201,181,210,86] : [1,1,1,1,1,1,1,1,1,1],
-        free: [133, 118, 113]
+        title: `${CAT_NAMES[level]} • ${CAT_NAMES[range]} • ${CAT_NAMES[isGyro ? "gyro" : "nogyro"]}`,
+        level, range, gyroMode: isGyro ? "gyro" : "nogyro", tags,
+        cam, ads, gyro, adsGyro,
+        free: [Math.round(125 * mult), Math.round(115 * mult), Math.round(110 * mult)]
       };
     });
 
+    const LATIN_MAPS = {
+      boldFraktur: { a:"𝔞",b:"𝖇",c:"𝖈",d:"𝖉",e:"𝖊",f:"𝖋",g:"𝖌",h:"𝖍",i:"𝖎",j:"𝖏",k:"𝖐",l:"𝖑",m:"𝖒",n:"𝖓",o:"𝖔",p:"𝖕",q:"𝖖",r:"𝖗",s:"𝖘",t:"𝖙",u:"𝖚",v:"𝖛",w:"𝖜",x:"𝖝",y:"𝖞",z:"𝖟",A:"𝕬",B:"𝕭",C:"𝕮",D:"𝕯",E:"𝕰",F:"𝕱",G:"𝕲",H:"𝕳",I:"𝕴",J:"𝕵",K:"𝕶",L:"𝕷",M:"𝕸",N:"𝕹",O:"𝕺",P:"𝕻",Q:"𝕼",R:"𝕽",S:"𝕾",T:"𝕿",U:"𝖀",V:"𝖁",W:"𝖂",X:"𝖃",Y:"𝖄",Z:"𝖅" },
+      script: { a:"𝒶",b:"𝒷",c:"𝒸",d:"𝒹",e:"ℯ",f:"𝒻",g:"ℊ",h:"𝒽",i:"𝒾",j:"𝒿",k:"𝓀",l:"𝓁",m:"𝓂",n:"𝓃",o:"ℴ",p:"𝓅",q:"𝓆",r:"𝓇",s:"𝓈",t:"𝓉",u:"𝓊",v:"𝓋",w:"𝓌",x:"𝓍",y:"𝓎",z:"𝓏",A:"𝒜",B:"ℬ",C:"𝒞",D:"𝒟",E:"ℰ",F:"ℱ",G:"𝒢",H:"ℋ",I:"ℐ",J:"𝒥",K:"𝒦",L:"ℒ",M:"ℳ",N:"𝒩",O:"𝒪",P:"𝒫",Q:"𝒬",R:"ℛ",S:"𝒮",T:"𝒯",U:"𝒰",V:"𝒱",W:"𝒲",X:"𝒳",Y:"𝒴",Z:"𝒵" },
+      bubble: { a:"ⓐ",b:"ⓑ",c:"ⓒ",d:"ⓓ",e:"ⓔ",f:"ⓕ",g:"ⓖ",h:"ⓗ",i:"ⓘ",j:"ⓙ",k:"ⓚ",l:"ⓛ",m:"ⓜ",n:"ⓝ",o:"ⓞ",p:"ⓟ",q:"ⓠ",r:"ⓡ",s:"ⓢ",t:"ⓣ",u:"ⓤ",v:"ⓥ",w:"ⓦ",x:"ⓧ",y:"ⓨ",z:"ⓩ",A:"Ⓐ",B:"Ⓑ",C:"Ⓒ",D:"Ⓓ",E:"Ⓔ",F:"Ⓕ",G:"Ⓖ",H:"Ⓗ",I:"Ⓘ",J:"Ⓙ",K:"Ⓚ",L:"Ⓛ",M:"Ⓜ",N:"Ⓝ",O:"Ⓞ",P:"Ⓟ",Q:"Ⓠ",R:"Ⓡ",S:"Ⓢ",T:"Ⓣ",U:"🅤",V:"Ⓥ",W:"Ⓦ",X:"Ⓧ",Y:"Ⓨ",Z:"Ⓩ",0:"⓪",1:"①",2:"②",3:"③",4:"④",5:"⑤",6:"⑥",7:"⑦",8:"⑧",9:"⑨" },
+      squared: { a:"🄰",b:"🄱",c:"🄲",d:"🄳",e:"🄴",f:"🄵",g:"🄶",h:"🄷",i:"🄸",j:"🄹",k:"🄺",l:"🄻",m:"🄼",n:"🄽",o:"🄾",p:"🄿",q:"🅀",r:"🅁",s:"🅂",t:"🅃",u:"🅄",v:"🅅",w:"🅆",x:"🅇",y:"🅈",z:"🅉",A:"🄰",B:"🄱",C:"🄲",D:"🄳",E:"🄴",F:"🄵",G:"🄶",H:"🄷",I:"🄸",J:"🄹",K:"🄺",L:"🄻",M:"🄼",N:"🄽",O:"🄾",P:"🄿",Q:"🅀",R:"🅁",S:"🅂",T:"🅃",U:"🅄",V:"🅅",W:"🅆",X:"🅇",Y:"🅈",Z:"🅉" },
+      monospace: { a:"𝚊",b:"𝚋",c:"𝚌",d:"𝚍",e:"𝚎",f:"𝚏",g:"𝚐",h:"𝚑",i:"𝚒",j:"𝚓",k:"𝚔",l:"𝚕",m:"𝚖",n:"𝚗",o:"𝚘",p:"𝚙",q:"𝚚",r:"𝚛",s:"𝚜",t:"𝚝",u:"𝚞",v:"𝚟",w:"𝚠",x:"𝚡",y:"𝚢",z:"𝚣",A:"𝙰",B:"𝙱",C:"𝙲",D:"𝙳",E:"𝙴",F:"𝙵",G:"𝙶",H:"𝙷",I:"𝙸",J:"𝙹",K:"𝙺",L:"𝙻",M:"𝙼",N:"𝙽",O:"𝙾",P:"𝙿",Q:"𝚀",R:"𝚁",S:"𝚂",T:"𝚃",U:"𝚄",V:"𝚅",W:"𝚆",X:"𝚇",Y:"𝚈",Z:"𝚉",0:"𝟶",1:"𝟷",2:"𝟸",3:"𝟹",4:"𝟺",5:"𝟻",6:"𝟼",7:"𝟽",8:"𝟾",9:"𝟿" },
+      wide: { a:"ａ",b:"ｂ",c:"ｃ",d:"ｄ",e:"ｅ",f:"ｆ",g:"ｇ",h:"ｈ",i:"ｉ",j:"ｊ",k:"ｋ",l:"ｌ",m:"ｍ",n:"ｎ",o:"ｏ",p:"ｐ",q:"ｑ",r:"ｒ",s:"ｓ",t:"ｔ",u:"ｕ",v:"ｖ",w:"ｗ",x:"ｘ",y:"ｙ",z:"ｚ",A:"Ａ",B:"Ｂ",C:"Ｃ",D:"Ｄ",E:"Ｅ",F:"Ｆ",G:"Ｇ",H:"Ｈ",I:"Ｉ",J:"Ｊ",K:"Ｋ",L:"Ｌ",M:"Ｍ",N:"Ｎ",O:"Ｏ",P:"Ｐ",Q:"Ｑ",R:"Ｒ",S:"Ｓ",T:"Ｔ",U:"Ｕ",V:"Ｖ",W:"Ｗ",X:"Ｘ",Y:"Ｙ",Z:"Ｚ",0:"０",1:"１",2:"２",3:"３",4:"４",5:"５",6:"６",7:"７",8:"８",9:"９" },
+      pubgPro: { a:"ค",b:"๒",c:"¢",d:"๔",e:"є",f:"Ŧ",g:"ɠ",h:"ђ",i:"เ",j:"ʝ",k:"к",l:"ɭ",m:"๓",n:"ภ",o:"๏",p:"ρ",q:"ợ",r:"г",s:"ร",t:"Շ",u:"ย",v:"ง",w:"ฬ",x:"א",y:"ץ",z:"ץ",A:"ค",B:"๒",C:"¢",D:"๔",E:"є",F:"Ŧ",G:"ɠ",H:"ђ",I:"เ",J:"ʝ",K:"к",L:"ɭ",M:"๓",N:"ภ",O:"๏",P:"ρ",Q:"ợ",R:"г",S:"ร",T:"Շ",U:"ย",V:"ง",W:"ฬ",X:"א",Y:"ץ",Z:"ץ" }
+    };
+
+    const mapChars = (txt, dict) => [...txt].map(ch => dict[ch] || ch).join("");
+    const combineMarks = (txt, marks) => [...txt].map((ch, i) => ch === " " ? " " : ch + marks[i % marks.length]).join("");
+
+    const DECO_STYLES = [
+      { id: "pro1", name: "بطولات 亗", cat: "pro", fn: t => `亗 ${mapChars(t, LATIN_MAPS.pubgPro)} 亗` },
+      { id: "pro2", name: "كلان 『 』", cat: "pro", fn: t => `『${mapChars(t, LATIN_MAPS.monospace)}』` },
+      { id: "pro3", name: "سيوف ⚔", cat: "pro", fn: t => `⚔ ${t.toUpperCase()} ⚔` },
+      { id: "pro4", name: "ملكي ꧁ ꧂", cat: "pro", fn: t => `꧁༺${mapChars(t, LATIN_MAPS.boldFraktur)}༻꧂` },
+      { id: "pro5", name: "قناص 么", cat: "pro", fn: t => `么${t.toUpperCase()}么` },
+      { id: "pro6", name: "إسقاط 彡", cat: "pro", fn: t => `彡${mapChars(t, LATIN_MAPS.wide)}彡` },
+      { id: "ar1", name: "عربي ملكي", cat: "arabic", fn: t => `╰‿╯ ༺${t}༻ ╰‿╯` },
+      { id: "ar2", name: "تشكيل فتح/كسر", cat: "arabic", fn: t => combineMarks(t, ["َ", "ِ", "ُ", "ّ"]) },
+      { id: "ar3", name: "تطويل عربي", cat: "arabic", fn: t => `ـ${t.split(" ").join("ـ ـ")}ـ` },
+      { id: "ar4", name: "أقواس مزخرفة", cat: "arabic", fn: t => `𓊈𒆜${t}𒆜𓊉` },
+      { id: "lat1", name: "قوطي عريض", cat: "latin", fn: t => mapChars(t, LATIN_MAPS.boldFraktur) },
+      { id: "lat2", name: "خط مائل فني", cat: "latin", fn: t => mapChars(t, LATIN_MAPS.script) },
+      { id: "lat3", name: "فقاعي", cat: "latin", fn: t => mapChars(t, LATIN_MAPS.bubble) },
+      { id: "lat4", name: "مربعات", cat: "latin", fn: t => mapChars(t, LATIN_MAPS.squared) },
+      { id: "lat5", name: "عريض Vaporwave", cat: "latin", fn: t => mapChars(t, LATIN_MAPS.wide) },
+      { id: "fr1", name: "إطار 【 】", cat: "frames", fn: t => `【${t}】` },
+      { id: "fr2", name: "نجوم ★", cat: "frames", fn: t => `★彡 ${t} 彡★` },
+      { id: "fr3", name: "أقواس ╰╯", cat: "frames", fn: t => `╰┈➤ ${t} ◄━` },
+      { id: "ef1", name: "شطب يونيكود", cat: "effects", fn: t => combineMarks(t, ["̶"]) },
+      { id: "ef2", name: "خط علوي", cat: "effects", fn: t => combineMarks(t, ["̅"]) },
+      { id: "ef3", name: "نقاط علوية", cat: "effects", fn: t => combineMarks(t, ["̈"]) },
+      { id: "ef4", name: "معكوس", cat: "effects", fn: t => [...t].reverse().join("") }
+    ];
+
+    const USER_UNICODE_RAW = `꧁ ꧂ ༒ ༺ ༻ 『 』 【 】 〖 〗 《 》 〈 〉 « » ⸨ ⸩ 𖣘 𖣔 ᭄ ᭡ ࿐ ࿔ ࿇ ࿆ 丨 彡 ツ 々 ッ ヅ シ ジ ズ ★ ☆ ✦ ✧ ✪ ✫ ✬ ✭ ✮ ✯ ✞ † ‡ ☠ ⚔ ⚡ ☬ ☣ ☢ ⚠ ✖ ✗ ☒ ◤ ◢ ◥ ◣ 乂 么 亗 〆 王 父 乡 ๛ ๑ ム 刁 一 丶 ♛ ♔ ♕ ♚ ♜ ♞ ♟ ⚜ ♠ ♣ ♥ ♦ ♡ ❤ ❥ ❦ ❧ ♧ ☀ ☽ ☾ ☼ ✺ ❂ ✿ ❀ ✾ ⚘ の 气 个 × ÷ ± § ¶ © ® ™ 廴 乇 益 〢 〃 〄 〒 〓 帝 皇 神 魔 龙 虎 狼 丿 乀 乁 丂 丄 丅 丆 万 丈 三 上 下 不 与 丏 丐 丑 专 且 丕 世 丘 丙 业 丛 东 丝 丞 両 两 严 並 丧 丩 丫 丬 中 丰 串 临 丷 丸 丹 为 主 丽 举 乃 久 之 乌 乎 乏 乐 乒 乓 乔 乖 乘 乙 乚 乛 乜 九 乞 也 习 乡 书 买 乱 乳 乾 亀 亂 了 予 争 事 二 于 亏 云 互 五 井 亚 些 亞 亟 亡 亢 交 亥 亦 产 亨 亩 享 京 亭 亮 亲 人 亿 仁 仃 仅 仇 今 介 仍 从 仓 仔 仕 他 仗 付 仙 仝 仞 仟 代 令 以 仪 们 仰 仲 件 价 任 份 仿 企 伊 伍 伎 伏 伐 休 众 优 伙 会 伞 伟 伤 伦 伪 伯 估 伴 伸 伺 似 伽 佃 但 布 佉 位 低 住 佐 佑 体 占 何 佗 余 佛 作 佞 你 佣 佩 佬 佯 佰 佳 併 佷 佸 佹 佺 佻 佼 佽 使 侁 侂 侃 侄 來 例 侍 侏 侑 侓 侔 侖 侗 侘 供 依 侠 侣 侥 侦 侧 侨 侩 侪 侬 侮 侯 侵 侶 便 係 促 俄 俊 俋 俍 俎 俏 俐 俑 俒 俓 俔 俕 俗 俘 俚 俜 保 俞 俟 信 修 俯 俱 俳 俴 俵 俶 俷 俸 俺 俻 俼 俽 俾 倀 倁 倂 倃 倄 倅 倆 倇 倈 倉 倊 個 倌 倍 倎 倏 們 倒 倓 倔 倕 倖 倗 倘 候 倚 倛 倜 倝 倞 借 倡 倢 倣 值 倥 倦 倧 倨 倩 倪 倫 倬 倭 倮 倯 倰 倱 倲 倳 倴 倵 倶 倷 倸 倹 债 倻 值 倽 倾 倿 偀 偁 偂 偃 偄 偅 偆 假 偈 偉 偊 偋 偌 偍 偎 偏 偐 偑 偒 偓 偔 偕 偖 偗 偘 偙 做 偛 停 偝 偞 偟 偠 偡 偢 偣 偤 健 偦 偧 偨 偩 偪 偫 偬 偭 偮 偯 偰 偱 偲 偳 側 偵 偶 偷 偸 偹 偺 偻 偼 偽 偾 偿 傀 傁 傂 傃 傄 傅 傆 傇 傈 傉 傊 傋 傌 傍 傎 傏 傐 傑 傒 傓 傔 傕 傖 傗 傘 備 傚 傛 傜 傝 傞 傟 傠 傡 傢 傣 傤 傥 傦 傧 储 傩 傪 傫 催 傭 傮 傯 傰 傱 傲 傳 傴 債 傶 傷 傸 傹 傺 傻 傼 傽 傾 傿 僀 僁 僂 僃 僄 僅 僆 僇 僈 僉 僊 僋 僌 働 僎 像 僐 僑 僒 僓 僔 僕 僖 僗 僘 僙 僚 僛 僜 僝 僞 僟 僠 僡 僢 僣 僤 僥 僦 僧 僨 僩 僪 僫 僬 僭 僮 僯 僰 僱 僲 僳 僴 僵 僶 僷 僸 價 僺 僻 僼 僽 僾 僿 儀 儁 儂 儃 億 儅 儆 儇 儈 儉 儊 儋 儌 儍 儎 儏 儐 儑 儒 儓 儔 儕 儖 儗 儘 儙 儚 儛 儜 儝 儞 償 儠 儡 儢 儣 儤 儥 儦 儧 儨 儩 優 儫 儬 儭 儮 儯 儰 儱 儲 儳 儴 儵 儶 儷 儸 儹 儺 儻 儼 儽 儾 儿 兀 允 兂 元 兄 充 兆 兇 先 光 兊 克 兌 免 兎 兏 児 兑 兒 兓 兔 兕 兖 兗 兘 兙 党 兜 兝 兞 兟 兠 兡 兢 入 兤 入 兦 內 全 兩 兪 八 公 六 兮 兰 共 兲 关 兴 兵 其 具 典 兹 兺 养 兼 兽 兾 兿 冀 冁 冂 冃 冄 内 冇 円 冉 册 冋 冊 再 冎 冏 冐 冑 冒 冓 冔 冕 冖 冗 冘 写 冚 军 农 冝 冞 冟 冠 冡 冢 冣 冤 冥 冦 冧 冨 冩 冪 冫 冬 冭 冮 冯 冰 冱 冲 决 冴 况 冶 冷 冸 冹 冺 冻 冼 冽 冾 冿 净 凁 凂 凃 凄 凅 准 凇 凈 凉 凊 凋 凌 凍 凎 减 凐 凑 凒 凓 凔 凕 凖 凗 凘 凙 凚 凛 凜 凝 凞 凟 几 凢 凣 凤 凥 处 凧 凨 凩 凪 凫 凬 凭 凮 凯 凰 凱 凲 凳 凴 凵 凶 凷 凸 凹 出 击 凼 函 凾 凿 刀 刁 刂 刃 刄 刅 分 切 刈 刉 刊 刋 刌 刍 刎 刏 刐 刑 划 刓 刔 刕 刖 列 刘 则 刚 创 刜 初 刞 刟 删 刡 刢 刣 判 別 刦 刧 刨 利 刪 别 刬 刭 刮 刯 到 刱 刲 刳 刴 刵 制 刷 券 刹 刺 刻 刼 刽 刾 刿 剀 剁 剂 剃 剄 剅 剆 则 剈 剉 削 剋 剌 前 剎 剏 剐 剑 剒 剓 剔 剕 剖 剗 剘 剙 剚 剛 剜 剝 剞 剟 剠 剡 剢 剣 剤 剥 剦 剧 剨 剩 剪 剫 剬 剭 剮 副 剰 剱 割 剳 剴 創 剶 剷 剸 剹 剺 剻 剼 剽 剾 剿 劀 劁 劂 劃 劄 劅 劆 劇 劈 劉 劊 劋 劌 劍 劎 劏 劐 劑 劒 劓 劔 劕 劖 劗 劘 劙 劚 力 劜 劝 办 功 加 务 劢 劣 劤 劥 劦 劧 动 助 努 劫 劬 劭 劮 劯 劰 励 劲 劳 労 劵 劶 劷 劸 効 劺 劻 劼 劽 劾 势 勀 勁 勂 勃 勄 勅 勆 勇 勈 勉 勊 勋 勌 勍 勎 勏 勐 勑 勒 勓 勔 動 勖 勗 勘 務 勚 勛 勜 勝 勞 募 勠 勡 勢 勣 勤 勥 勦 勧 勨 勩 勪 勫 勬 勭 勮 勯 勰 勱 勲 勳 勴 勵 勶 勷 勸 勹 勺 匀 勼 勽 勾 勿 匀 匂 匃 匄 包 匆 匇 匈 匉 匊 匋 匌 匍 匎 匏 匐 匑 匒 匓 匔 匕 化 北 匘 匙 匚 匛 匜 匝 匞 匟 匠 匡 匢 匣 匤 匥 匦 匧 匨 匩 匪 匫 匬 匭 匮 匯 匰 匱 匲 匳 匴 匵 匶 匷 匸 匹 区 医 匼 匽 匾 匿 區 十 卂 千 卄 卅 卆 升 午 卉 半 卋 卌 卍 华 协 卐 卑 卒 卓 協 单 卖 南 单 卜 卙 占 卡 卢 卝 卞 卟 占 卧 卣 卤 卥 卦 卧 卨 卩 卪 卫 卬 卭 卮 卯 印 危 卲 即 却 卵 卶 卷 卸 卹 卺 卻 卼 卽 卾 卿 卿 厀 厂 厁 厅 历 厃 厉 厅 历 压 厌 厈 厉 厊 压 厍 厎 厏 厐 厑 厒 厓 厔 厕 厖 厗 厘 厙 厚 厛 厜 厝 厞 原 厠 厡 厢 厣 厤 厥 厦 厧 厨 厩 厪 厫 厬 厭 厮 厯 厰 厱 厲 厳 厴 厵 厶 厷 厸 厹 厺 去 厼 厽 厾 县 叀 叁 参 參 叄 叅 叆 叇 又 叉 及 友 双 反 収 叏 叐 发 叒 叓 叔 叕 取 受 叚 叛 叜 叝 叞 叟 叠 叡 叢 口 古 句 另 叧 叨 叩 只 叫 召 叭 叮 可 台 叱 史 右 叴 叵 叶 号 司 叹 叺 叻 叼 叽 叾 叿 吀 吁 吂 吃 各 吅 吆 吇 合 吉 吊 吋 同 名 后 吏 吐 向 吒 吓 吔 吕 吖 吗 吘 吙 吚 君 吜 吝 吞 吟 吠 吡 吢 吣 吤 吥 否 吧 吨 吩 吪 含 听 吭 吮 启 吰 吱 吲 吴 吳 吵 吶 吷 吸 吹 吺 吻 吼 吽 吾 吿 呀 呁 呂 呃 呄 呅 呆 呇 呈 呉 告 呋 呌 呍 呎 呏 呐 呑 呒 呓 呔 呕 呖 呗 员 呙 呚 呛 呜 呝 呞 呟 呠 呡 呢 呣 呤 呥 呦 呧 周 呩 呪 呫 呬 呭 呮 呯 呰 呱 呲 味 呴 呵 呶 呷 呸 呹 呺 呻 呼 命 呾 呿 咀 咁 咂 咃 咄 咅 咆 咇 咈 咉 咊 和 咋 咍 咎 咏 咐 咑 咒 咓 咔 咕 咖 咗 咘 咙 咚 咛 咜 咝 咞 咟 咠 咡 咢 咣 咤 咥 咦 咧 咨 咩 咪 咫 咬 咭 咮 咯 咰 咱 咲 咳 咴 咵 咶 咷 咸 咹 咺 咻 咼 咽 咾 咿 哀 品 哂 哃 哄 哅 哆 哇 哈 哉 哊 哋 哌 响 哎 哏 哐 哑 哒 哓 哔 哕 哖 哗 哘 哙 哚 哛 哜 哝 哞 哟 哠 員 哢 哣 哤 哥 哦 哧 哨 哩 哪 哫 哬 哭 哮 哯 哰 哱 哲 哳 哴 哵 哶 哷 哸 哹 哺 哻 哼 哽 哾 哿 唀 唁 唂 唃 唄 唅 唆 唇 唈 唉 唊 唋 唌 唍 唎 唏 唐 唑 唒 唓 唔 唕 唖 唗 唘 唙 唚 唛 唜 唝 唞 唟 唠 唡 唢 唣 唤 唥 唦 唧 唨 唩 唪 唫 唬 唭 售 唯 唰 唱 唲 唳 唴 唵 唶 唷 唸 唹 唺 唻 唼 唽 唾 唿 啀 啁 啂 啃 啄 啅 商 啇 啈 啉 啊 啋 啌 啍 啎 問 啐 啑 啒 啓 啔 啕 啖 啗 啘 啙 啚 啛 啜 啝 啞 啟 啠 啡 啢 啣 啤 啥 啦 啧 啨 啩 啪 啫 啬 啭 啮 啯 啰 啱 啲 啳 啴 啵 啶 啷 啸 啹 啺 啻 啼 啽 啾 啿 喀 喁 喂 喃 善 喅 喆 喇 喈 喉 喊 喋 喌 喍 喎 喏 喐 喑 喒 喓 喔 喕 喖 喗 喘 喙 喚 喛 喜 喝 喞 喟 喠 喡 喢 喣 喤 喥 喦 喧 喨 喩 喪 喫 喬 喭 單 喯 喰 喱 喲 喳 喴 喵 営 喷 喸 喹 喺 喻 喼 喽 喾 喿 嗀 嗁 嗂 嗃 嗄 嗅 嗆 嗇 嗈 嗉 嗊 嗋 嗌 嗍 嗎 嗏 嗐 嗑 嗒 嗓 嗔 嗕 嗖 嗗 嗘 嗙 嗚 嗛 嗜 嗝 嗞 嗟 嗠 嗡 嗢 嗣 嗤 嗥 嗦 嗧 嗨 嗩 嗪 嗫 嗬 嗭 嗮 嗯 嗰 嗱 嗲 嗳 嗴 嗵 嗶 嗷 嗸 嗹 嗺 嗻 嗼 嗽 嗾 嗿 嘀 嘁 嘂 嘃 嘄 嘅 嘆 嘇 嘈 嘉 嘊 嘋 嘌 嘍 嘎 嘏 嘐 嘑 嘒 嘓 嘔 嘕 嘖 嘗 嘘 嘙 嘚 嘛 嘜 嘝 嘞 嘟 嘠 嘡 嘢 嘣 嘤 嘥 嘦 嘧 嘨 嘩 嘪 嘫 嘬 嘭 嘮 嘯 嘰 嘱 嘲 嘳 嘴 嘵 嘶 嘷 嘸 嘹 嘺 嘻 嘼 嘽 嘾 嘿 噀 噁 噂 噃 噄 噅 噆 噇 噈 噉 噊 噋 噌 噍 噎 噏 噐 噑 噒 噓 噔 噕 噖 噗 噘 噙 噚 噛 噜 噝 噞 噟 噠 噡 噢 噣 噤 噥 噦 噧 器 噩 噪 噫 噬 噭 噮 噯 噰 噱 噲 噳 噴 噵 噶 噷 噸 噹 噺 噻 噼 噽 噾 噿 嚀 嚁 嚂 嚃 嚄 嚅 嚆 嚇 嚈 嚉 嚊 嚋 嚌 嚍 嚎 嚏 嚐 嚑 嚒 嚓 嚔 嚕 嚖 嚗 嚘 嚙 嚚 嚛 嚜 嚝 嚞 嚟 嚠 嚡 嚢 嚣 嚤 嚥 嚦 嚧 嚨 嚩 嚪 嚫 嚬 嚭 嚮 嚯 嚰 嚱 嚲 嚳 嚴 嚵 嚶 嚷 嚸 嚹 嚺 嚻 嚼 嚽 嚾 嚿 囀 囁 囂 囃 囄 囅 囆 囇 囈 囉 囊 囋 囌 囍 囎 囏 囐 囑 囒 囓 囔 囕 囖 囗 囘 囙 囚 四 囜 囝 回 囟 因 囡 团 団 囤 囥 囦 囧 囨 囩 囪 囫 囬 园 囮 囯 困 囱 囲 図 围 囵 囶 囷 囸 囹 固 囻 囼 国 图 囿 圀 圁 圂 圃 圄 圅 圆 圇 圈 圉 圊 國 圌 圍 圎 圏 圐 圑 園 圓 圔 圕 圖 圗 團 圙 圚 圛 圜 圝 圞 土 圠 圡 圢 圣 圤 圥 圦 圧 在 圩 圪 圫 圬 圭 圮 圯 地 圱 圲 圳 圴 圵 圶 圷 圸 圹 场 圻 圼 圽 圾 圿 址 坁 坂 坃 坄 坅 坆 均 坈 坉 坊 坋 坌 坍 坎 坏 坐 坑 坒 坓 坔 坕 坖 块 坘 坙 坚 坛 坜 坝 坞 坟 坠 坡 坢 坣 坤 坥 坦 坧 坨 坩 坪 坫 坬 坭 坮 坯 坰 坱 坲 坳 坴 坵 坶 坷 坸 坹 坺 坻 坼 坽 坾 坿 垀 垁 垂 垃 垄 垅 垆 垇 垈 垉 垊 型 垌 垍 垎 垏 垐 垑 垒 垓 垔 垕 垖 垗 垘 垙 垚 垛 垜 垝 垞 垟 垠 垡 垢 垣 垤 垥 垦 垧 垨 垩 垪 垫 垬 垭 垮 垯 垰 垱 垲 垳 垴 垵 垶 垷 垸 垹 垺 垻 垼 垽 垾 垿 埀 埁 埂 埃 埄 埅 埆 埇 埈 埉 埊 埋 埌 埍 城 埏 埐 埑 埒 埓 埔 埕 埖 埗 埘 埙 埚 埛 埜 埝 埞 域 埠 埡 埢 埣 埤 埥 埦 埧 埨 埩 埪 埫 埬 埭 埮 埯 埰 埱 埲 埳 埴 埵 埶 執 埸 培 基 埻 埼 埽 埾 埿 堀 堁 堂 堃 堄 堅 堆 堇 堈 堉 堊 堋 堌 堍 堎 堏 堐 堑 堒 堓 堔 堕 堖 堗 堘 堙 堚 堛 堜 堝 堞 堟 堠 堡 堢 堣 堤 堥 堦 堧 堨 堩 堪 堫 堬 堭 堮 堯 堰 報 堲 堳 場 堵 堶 堷 堸 堹 堺 堻 堼 堽 堾 堿 塀 塁 塂 塃 塄 塅 塆 塇 塈 塉 塊 塋 塌 塍 塎 塏 塐 塑 塒 塓 塔 塕 塖 塗 塘 塙 塚 塛 塜 塝 塞 塟 塠 塡 塢 塣 塤 塥 塦 塧 塨 塩 塪 填 塬 塭 塮 塯 塰 塱 塲 塳 塴 塵 塶 塷 塸 塹 塺 塻 塼 塽 塾 塿 墀 墁 墂 境 墄 墅 墆 墇 墈 墉 墊 墋 墌 墍 墎 墏 墐 墑 墒 墓 墔 墕 墖 増 墘 墙 墚 墛 墜 墝 增 墟 墠 墡 墢 墣 墤 墥 墦 墧 墨 墩 墪 墫 墬 墭 墮 墯 墰 墱 墲 墳 墴 墵 墶 墷 墸 墹 墺 墻 墼 墽 墾 墿 壀 壁 壂 壃 壄 壅 壆 壇 壈 壉 壊 壋 壌 壍 壎 壏 壐 壑 壒 壓 壔 壖 壗 壘 壙 壚 壛 壜 壝 壞 壟 壠 壡 壢 壣 壤 壥 壦 壧 壨 壩 壪 士 壬 壭 壮 壯 壯 声 壱 売 壳 壴 壵 壶 壷 壸 壹 壺 壻 壼 壽 壾 壿 夀 夁 夂 夃 处 夅 夆 备 夈 変 夊 夋 夌 复 夎 夏 夐 夑 夒 夓 夔 夕 外 夗 夘 夙 多 夛 夜 夝 夞 够 夠 夡 夢 夣 夤 夥 夦 大 天 太 夫 夬 夭 央 夯 夰 失 夲 夳 头 夵 夶 夷 夸 夹 夺 夻 夼 夽 夾 夿 奀 奁 奂 奃 奄 奅 奆 奇 奈 奉 奊 奋 奌 奍 奎 奏 奐 契 奒 奓 奔 奕 奖 套 奘 奙 奚 奛 奜 奝 奞 奟 奠 奡 奢 奣 奤 奥 奦 奧 奨 奩 奪 奫 奬 奭 奮 奯 奰 奱 奲 女 奴 奵 奶 奷 奸 奺 奻 奼 好 奾 奿 妀 妁 妖 妃 妄 妅 妝 妇 妈 妉 妊 妋 妌 妍 妎 妏 妐 妑 妒 妓 妔 妕 妖 妗 妘 妙 妚 妛 妜 妝 妞 妟 妠 妡 妢 妣 妤 妥 妦 妧 妨 妩 妪 妫 妬 妭 妮 妯 妰 妱 妲 妳 妴 妵 妶 妷 妸 妹 妺 妻 妼 妽 妾 妿 姀 姁 姂 姃 姄 姅 姆 姇 姈 姉 姊 始 姌 姍 姎 姏 姐 姑 姒 姓 委 姕 姖 姗 姘 姙 姚 姛 姜 姝 姞 姟 姠 姡 姢 姣 姤 姥 姦 姧 姨 姩 姪 姫 姬 姭 姮 姯 姰 姱 姲 姳 姴 姵 姶 姷 姸 姹 姺 姻 姼 姽 姾 姿 娀 威 娂 娃 娄 娅 娆 娇 娈 娉 娊 娋 娌 娍 娎 娏 娐 娑 娒 娓 娔 娕 娖 娗 娘 娙 娚 娛 娜 娝 娞 娟 娠 娡 娢 娣 娤 娥 娦 娧 娨 娩 娪 娫 娬 娭 娮 娯 娰 娱 娲 娳 娴 娵 娶 娷 娸 娹 娺 娻 娼 娽 娾 娿 婀 婁 婂 婃 婄 婅 婆 婇 婈 婉 婊 婋 婌 婍 婎 婏 婐 婑 婒 婓 婔 婕 婖 婗 婘 婙 婚 婛 婜 婝 婞 婟 婠 婡 婢 婣 婤 婥 妇 婧 婨 婩 婪 婫 婬 婭 婮 婯 婰 婱 婲 婳 婴 婵 婶 婷 婸 婹 婺 婻 婼 婽 婾 婿 媀 媁 媂 媃 媄 媅 媆 媇 媈 媉 媊 媋 媌 媍 媎 媏 媐 媑 媒 媓 媔 媕 媖 媗 媘 媙 媚 媛 媜 媝 媞 媟 媠 媡 媢 媣 媤 媥 媦 媧 媨 媩 媪 媫 媬 媭 媮 媯 媰 媱 媲 媳 媴 媵 媶 媷 媸 媹 媺 媻 媼 媾 媿 嫀 嫁 嫂 嫃 嫄 嫅 嫆 嫇 嫈 嫉 嫊 嫋 嫌 嫍 嫎 嫏 嫐 嫑 嫒 嫓 嫔 嫕 嫖 嫗 嫘 嫙 嫚 嫛 嫜 嫝 嫞 嫟 嫠 嫡 嫢 嫣 嫤 嫥 嫦 嫧 嫨 嫩 嫪 嫫 嫬 嫭 嫮 嫯 嫰 嫱 嫲 嫳 嫴 嫵 嫶 嫷 嫸 嫹 嫺 嫻 嫼 嫽 嫾 嫿 嬀 嬁 嬂 嬃 嬄 嬅 嬆 嬇 嬈 嬉 嬊 嬋 嬌 嬍 嬎 嬏 嬐 嬑 嬒 嬓 嬔 嬕 嬖 嬗 嬘 嬙 嬚 嬛 嬜 嬝 嬞 嬟 嬠 嬡 嬢 嬣 嬤 嬥 嬦 嬧 嬨 嬩 嬪 嬫 嬬 嬭 嬮 嬯 嬰 嬱 嬲 嬳 嬴 嬵 嬶 嬷 嬸 嬹 嬺 嬻 嬼 嬽 嬾 嬿 孀 孁 孂 孃 孄 孅 孆 孇 孈 孉 孊 孋 孌 孍 孎 孏 子 孑 孒 孓 孔 孕 孖 字 存 孙 孚 孛 孜 孝 孞 孟 孠 孡 孢 季 孤 孥 学 孧 孨 孩 孪 孙 孬 孭 孮 孯 孰 孱 孲 孳 孴 孵 孶 孷 學 孹 孺 孻 孼 孽 孾 孿 宁 宂 它 宄 宅 宆 宇 守 安 宊 宋 完 宍 宎 宏 宐 宑 宒 宓 宔 宕 宖 宗 官 宙 定 宛 宜 宝 实 宠 审 客 宣 室 宥 宦 宧 宨 宩 宪 宫 宬 宭 宮 宯 宰 宱 宲 害 宴 宵 家 宸 容 宺 宻 宼 宽 宾 宿 寀 寁 寂 寃 寄 寅 密 寇 寈 寉 寊 寋 富 寍 寎 寏 寐 寑 寒 寓 寔 寕 寖 寗 寘 寙 寚 寛 寜 寝 寞 察 寠 寡 寢 寣 寤 寥 實 寧 寨 審 寪 寫 寬 寭 寮 寯 寰 寱 寲 寳 寴 寵 寶 寷 寸 对 寺 寻 導 寽 对 寿 尀 封 専 尃 射 尅 将 將 專 尉 尊 尋 尌 对 導 尐 少 尒 尓 尔 尕 尖 尗 尘 尙 尚 尛 尜 尝 尞 尟 尠 尡 尢 尣 尤 尥 尦 尧 尨 尩 尪 尫 尬 尭 尮 尯 尰 就 尲 尳 尴 尵 尶 尷 尸 尹 尺 尻 尼 尽 尾 尿 局 屁 层 屃 屄 居 屆 屇 屈 屉 届 屋 屌 屍 屎 屏 屐 屑 屒 屓 屔 展 屖 屗 屘 屙 屚 屛 屜 屝 屬 屟 屠 屡 屢 屣 層 履 屦 屧 屨 屩 屪 屫 屬 屭 屮 屯 屰 山 屲 屳 屴 屵 屶 屷 屸 屹 屺 屻 屼 屽 屾 屿 岀 岁 岂 岃 岄 岅 岆 岇 岈 岉 岊 岋 岌 岍 岎 岏 岐 岑 岒 岓 岔 岕 岖 岗 岘 岙 岚 岛 岜 岝 岞 岟 岠 岡 岢 岣 岤 岥 岦 岧 岨 岩 岪 岫 岬 岭 岮 岯 岰 岱 岲 岳 岴 岵 岶 岷 岸 岹 岺 岻 岼 岽 岾 岿 峀 峁 峂 峃 峄 峅 峆 峇 峈 峉 峊 峋 峌 峍 峎 峏 峐 峑 峒 峓 峔 峕 峖 峗 峘 峙 峚 峛 峜 峝 峞 峟 峠 峡 峢 峣 峤 峥 峦 峧 峨 峩 峪 峫 峬 峭 峮 峯 峰 峱 峲 峳 峴 島 島 峷 峸 峹 峺 峻 峼 峽 峾 峿 崀 崁 崂 崃 崄 崅 崆 崇 崈 崉 崊 崋 崌 崍 崎 崏 崐 崑 崒 崓 崔 崕 崖 崗 崘 崙 崚 崛 崜 崝 崞 崟 崠 崡 崢 崣 崤 崥 崦 崧 崨 崩 崪 崫 崬 崭 崮 崯 崰 崱 崲 崳 崴 崵 崶 崷 崸 崹 崺 崻 崼 崽 崾 崿 嵀 嵁 嵂 嵃 嵄 嵅 嵆 嵇 嵈 嵉 嵊 嵋 嵌 嵍 嵎 嵏 嵐 嵑 嵒 嵓 嵔 嵕 嵖 嵗 嵘 嵙 嵚 嵛 嵜 嵝 嵞 嵟 嵠 嵡 嵢 嵣 嵤 嵥 嵦 嵧 嵨 嵩 嵪 嵫 嵬 嵭 嵮 嵯 嵰 嵱 嵲 嵳 嵴 嵵 嵶 嵷 嵸 嵹 嵺 嵻 嵼 嵽 嵾 嵿 嶀 嶁 嶂 嶃 嶄 嶅 嶆 嶇 嶈 嶉 嶊 嶋 嶌 嶍 嶎 嶏 嶐 嶑 嶒 嶓 嶔 嶕 嶖 嶗 嶘 嶙 嶚 嶛 嶜 嶝 嶞 嶟 嶠 嶡 嶢 嶣 嶤 嶥 嶦 嶧 嶨 嶩 嶪 嶫 嶬 嶭 嶮 嶯 嶰 嶱 嶲 嶳 嶴 嶵 嶶 嶷 嶸 嶹 嶺 嶻 嶼 嶽 嶾 嶿 巀 巁 巂 巃 巄 巅 巆 巇 巈 巉 巊 巋 巌 巍 巎 巏 巐 巑 巒 巓 巔 巕 巖 巗 巘 巙 巚 巛 巜 川 州 巟 巠 巡 巢 巣 巤 工 工 巫 巧 巨 巩 巪 巫 巬 巭 差 巯 巰 己 已 巳 巴 巵 巶 巷 巸 巹 巺 巻 巼 巽 巾 巿 帀 币 市 布 帄 帅 帆 帇 师 帉 帊 帋 希 帍 帎 帏 帐 帑 帒 帓 帔 帕 帖 帗 帘 帙 帚 帛 帜 帝 帞 帟 帠 帡 帢 帣 帤 帥 带 帧 帨 帩 帪 師 帬 席 帮 帯 帰 帱 帲 帳 帴 帵 帶 帷 常 帹 帺 帻 帼 帽 帾 帿 幀 幁 幂 幃 幄 幅 幆 幇 幈 幉 幊 幋 幌 幍 幎 幏 幐 幑 幒 幓 幔 幕 幖 幗 幘 幙 幚 幛 幜 幝 幞 幟 幠 幡 幢 幣 幤 幥 幦 幧 幨 幩 幪 幫 幬 幭 幮 幯 幰 幱 干 平 年 幵 并 幷 幸 幹 幺 幻 幼 幽 幾 广 庀 庁 庂 広 庄 庅 庆 庇 庈 庉 床 庋 庌 庍 庎 序 庐 庑 庒 库 应 底 庖 店 庘 庙 庚 庛 府 庝 庞 废 庠 庡 庢 庣 庤 庥 度 座 庨 庩 庪 庫 庬 庭 庮 庯 庰 庱 庲 庳 庴 庵 庶 康 庸 庹 庺 庻 庼 庽 庾 庿 廀 廁 廂 廃 廄 廅 廆 廇 廈 廉 廊 廋 廌 廍 廎 廏 廐 廑 廒 廓 廔 廕 廖 廗 廘 廙 廚 廛 廜 廝 廞 廟 廠 廡 廢 廣 廤 廥 廦 廧 廨 廩 廪 廫 廬 廭 廮 廯 廰 廱 廲 廳 廴 廵 延 廷 廸 廹 建 廻 廼 廽 廾 廿 开 弁 异 弃 弄 弅 弆 弇 弈 弉 弊 弋 弌 弍 弎 式 弐 弑 弒 弓 弔 引 弖 弗 弘 弙 弚 弛 弜 弝 弞 弟 张 弡 弢 弣 弤 弥 弦 弧 弨 弩 弪 弫 弬 弭 弮 弯 弰 弱 弲 弳 弴 張 弶 強 弸 弹 強 弻 弼 弽 弾 弿 彀 彁 彂 彃 彄 彅 彆 彇 彈 彉 彊 彋 彌 彍 彎 彏 彐 彑 归 归 彔 彖 彗 彘 彙 彚 彛 彜 彝 彞 彟 彠 彡 形 彣 彤 彥 彦 彧 彨 彩 彪 彫 彬 彭 彮 彯 彰 影 彲 彳 彴 彵 彶 彷 彸 役 彺 彻 彼 彽 彾 彿 往 征 徂 徃 径 徆 徇 很 徉 徊 律 後 徍 徎 徏 徐 徑 徒 従 徔 徕 徖 得 徘 徙 徚 徛 徜 徝 從 徟 徠 御 徢 徣 徤 徥 徦 徧 徨 復 循 徫 徬 徭 微 徯 徰 徱 徲 徳 徴 徵 徶 徳 徸 徹 徺 徻 徼 徽 徾 徿 忀 忁 忂 心 忄 必 忆 忇 忈 忉 忊 忋 忌 忍 忎 忏 忐 忑 忒 忓 忔 忕 忖 志 忘 忙 忚 忛 応 忝 忞 忟 忠 忡 忢 忣 忤 忥 忦 忧 忨 忩 忪 快 忬 忭 忮 忯 忰 忱 忲 忳 忴 念 忶 忷 忸 忹 忺 忻 忼 忽 忾 忿 怀 态 怂 怃 怄 怅 怆 怇 怈 怉 怊 怋 怌 怍 怎 怏 怐 怑 怒 怓 怔 怕 怖 怗 怘 怙 怚 怛 怜 怞 怟 怠 怡 怢 怣 怤 急 怦 性 怨 怩 怪 怫 怬 怭 怮 怯 怰 怱 怲 怳 怴 怵 怶 怷 怸 怹 怺 总 怼 怽 怾 怿 恀 恁 恂 恃 恄 恅 恆 恇 恈 恉 恊 恋 恌 恍 恎 恏 恐 恑 恒 恓 恔 恕 恖 恗 恘 恙 恚 恛 恜 恝 恞 恟 恠 恡 恢 恣 恤 恥 恦 憂 恨 恩 恪 恫 恬 恭 恮 息 恰 恱 恲 恳 恴 恵 恶 恷 恸 恹 恺 恻 恼 恽 恾 恿 悀 悁 悂 悃 悄 悅 悆 悇 悈 悉 悊 悋 悌 悍 悎 悏 悐 悑 悒 悓 悔 悕 悖 悗 悘 悙 悚 悛 悜 悝 悞 悟 悠 悡 悢 患 悤 悥 悦 悧 悩 悪 悫 悬 悭 悮 悯 悰 悱 悲 悳 悴 悵 悶 悷 悸 悹 悺 悻 悼 悽 悾 悿 惀 惁 惂 惃 惄 情 惆 惇 惈 惉 惊 惋 惌 惍 惎 惏 惐 惑 惒 惓 惔 惕 惖 惗 惘 惙 惚 惛 惜 惝 惞 惟 惠 惡 惢 惣 惤 惥 惦 惧 惨 惩 惪 惫 惬 惭 惮 惯 惰 惱 惲 想 惴 惵 惶 惷 惸 惹 惺 惻 惼 惽 惾 惿 愀 愁 愂 愃 愄 愅 愆 愇 愈 愉 愊 愋 愌 愍 愎 意 愐 愑 愒 愓 愔 愕 愖 愗 愘 愙 愚 愛 愜 愝 愞 感 愠 愡 愢 愣 愤 愥 愦 愧 愨 愩 愪 愫 愬 愭 愮 愯 愰 愱 愲 愳 愴 愵 愶 愷 愸 愹 愺 愻 愼 愽 愾 愿 慀 慁 慂 慃 慄 慅 慆 慇 慈 慉 慊 態 慌 慍 慎 慏 慐 慑 慒 慓 慔 慕 慖 慗 慘 慙 慚 慛 慜 慝 慞 慟 慠 慡 慢 慣 慤 慥 慦 慧 慨 慩 慪 慫 慬 慭 慮 慯 慰 慱 慲 慳 慴 慵 慶 慷 慸 慹 慺 慻 慼 慽 慾 慿 憀 憁 憂 憃 憄 憅 憆 憇 憈 憉 憊 憋 憌 憍 憎 憏 憐 憑 憒 憓 憔 憕 憖 憗 憘 憙 憚 憛 憜 憝 憞 憟 憠 憡 憢 憣 憤 憥 憦 憧 憨 憩 憪 憫 憬 憭 憮 憯 憰 憱 憲 憳 憴 憵 憶 憷 憸 憹 憺 憻 憼 憽 憾 憿 懀 懁 懂 懃 懄 懅 懆 懇 懈 應 懊 懋 懌 懍 懎 懏 懐 懑 懒 懓 懔 懕 懖 懗 懘 懙 懚 懛 懜 懝 懞 懟 懠 懡 懢 懣 懤 懥 懦 懧 懨 懩 懪 懫 懬 懭 懮 懯 懰 懱 懲 懳 懴 懵 懶 懷 懸 懹 懺 懻 懼 懽 懾 懿 戀 戁 戂 戃 戄 戅 戆 戈 戉 戊 戋 戌 戍 戎 戏 成 我 戒 戓 戔 戕 或 戗 战 戙 戚 戛 戜 戝 戞 戟 戠 戡 戢 戣 戤 戥 戦 戧 戨 戩 截 戫 戬 戭 戮 戯 战 戱 戲 戳 戴 戵 戶 户 戸 戻 戹 戺 戻 戼 戽 戾 房 所 扁 扂 扃 扄 扅 扆 扇 扈 扉 扊 手 扌 才 扎 扏 扐 扑 扒 打 扔 払 扖 扗 托 扙 扚 扛 扜 扝 扞 扟 扠 扡 扢 扣 扤 扥 扦 执 扨 扩 扪 扫 扬 扭 扮 扯 扰 扱 扲 扳 扴 扵 扶 扷 扸 批 扺 扻 扼 扽 找 承 技 抁 抂 抃 抄 抅 抆 抇 抈 抉 把 抋 抌 抍 抎 抏 抐 抑 抒 抓 抔 投 抖 抗 折 抙 抚 抛 抜 抝 択 抟 抠 抡 抢 抣 护 报 抦 抧 抨 抩 抪 披 抬 抭 抮 抯 抰 抱 抲 抳 抴 抵 抶 抷 抸 抹 抺 抻 押 抽 抾 抿 拀 拁 拂 拃 拄 担 拆 拇 拈 拉 拊 拋 拌 拍 拎 拏 拐 拑 拒 拓 拔 拕 拖 拗 拘 拙 拚 招 拜 拝 拞 拟 拠 拡 拢 拣 拤 拥 拦 拧 拨 择 拪 拫 括 拭 拭 拮 拯 拰 拱 拲 拳 拴 拵 拶 拷 拸 拹 拺 拻 拼 拽 拾 拿 挀 持 挂 挃 挄 挅 挆 指 挈 按 挊 挋 挌 挍 挎 挏 挐 挑 挒 挓 挔 挕 挖 挗 挘 挙 挚 挛 挜 挝 挞 挟 挠 挡 挢 挣 挤 挥 挦 挧 挨 挩 挪 挫 挬 挭 挮 振 挰 挱 挲 挳 挴 挵 挶 挷 挸 挹 挺 挻 挼 挽 挾 挿 捀 捁 捂 捃 捄 捅 捆 捇 捈 捉 捊 捋 捌 捍 捎 捏 捐 捑 捒 捓 捔 捕 捖 捗 捘 捙 捚 捛 捜 捝 捞 损 捠 捡 换 捣 捤 捥 捦 捧 捨 捩 捪 捫 捬 捭 据 捯 捰 捱 捲 捳 捴 捵 捶 捷 捸 捹 捺 捻 捼 捽 捾 捿 掀 掁 掂 掃 掄 掅 掆 掇 授 掉 掊 掋 掌 掍 掎 掏 掐 掑 排 掓 掔 掕 掖 掗 掘 掙 掚 掛 掜 掝 掞 掟 掠 採 探 掣 掤 接 掦 控 推 掩 措 掫 掬 掭 掮 掯 掰 掱 掲 掳 掴 掵 掶 掷 掸 掹 掺 掻 掼 掽 掾 掿 揀 揁 揂 揃 揄 揅 揆 揇 揈 揉 揊 揋 揌 揍 揎 描 提 揑 插 揓 揔 揕 揖 揗 揘 揙 揚 換 揜 揝 揞 揟 揠 握 揢 揣 揤 揥 揦 揧 揨 揩 揪 揫 揬 揭 揮 揯 揰 揱 揲 揳 援 揵 揶 揷 揸 揹 揺 揻 揼 揽 揾 揿 搀 搁 搂 搃 搄 搅 搆 搇 搈 搉 搊 搋 搌 損 搎 搏 搐 搑 搒 搓 搔 搕 搖 搗 搘 搙 搚 搛 搜 搝 搞 搟 搠 搡 搢 搣 搤 搥 搦 搧 搨 搩 搪 搫 搬 搭 搮 搯 搰 搱 搲 搳 搴 搵 搶 搷 搸 搹 携 搻 搼 搽 搾 搿 摀 摁 摂 摃 摄 摅 摆 摇 摈 摉 摊 摋 摌 摍 摎 摏 摐 摑 摒 摓 摔 摕 摖 摗 摘 摙 摚 摛 摜 摝 摞 摟 摠 摡 摢 摣 摤 摥 摦 摧 摨 摩 摪 摫 摬 摭 摮 摯 摰 摱 摲 摳 摴 摵 摶 摷 摸 摹 摺 摻 摼 摽 摾 摿 撀 撁 撂 撃 撄 撅 撆 撇 撈 撉 撊 撋 撌 撍 撎 撏 撐 撑 撒 撓 撔 撕 撖 撗 撘 撙 撚 撛 撜 撝 撞 撟 撠 撡 撢 撣 撤 撥 撦 撧 撨 撩 撪 撫 撬 播 撮 撯 撰 撱 撲 撳 撴 撵 撶 撷 撸 撹 撺 撻 撼 撽 撾 撿 擀 擁 擂 擃 擄 擅 擆 擇 擈 擉 擊 擋 擌 操 擎 擏 擐 擑 擒 擓 擔 擕 擖 擗 擘 擙 據 擛 擜 擝 擞 擟 擠 擡 擢 擣 擤 擥 擦 擧 擨 擩 擪 擫 擬 擭 擮 擯 擰 擱 擲 擳 擴 擵 擶 擷 擸 擹 擺 擻 擼 擽 擾 擿 攀 攁 攂 攃 攄 攅 攆 攇 攈 攉 攊 攋 攌 攍 攎 攏 攐 攑 攒 攓 攔 攕 攖 攗 攘 攙 攚 攛 攜 攝 攞 攟 攠 攡 攢 攣 攤 攥 攦 攧 攨 攩 攪 攫 攬 攭 攮 支 攰 攱 攲 攳 攴 攵 收 攷 攸 改 攺 攻 攼 攽 放 政 敀 敁 敂 敃 敄 故 敆 敇 效 敉 敊 敋 敌 敍 敎 敏 敐 救 敒 敓 敕 敖 敗 敘 教 敚 敛 敜 敝 敞 敟 敠 敡 敢 散 敤 敥 敦 敧 敨 敩 敪 敫 敬 敭 敮 敯 数 敱 敲 敳 整 敵 敶 敷 數 敹 敺 敻 敼 敽 敾 敿 斀 斁 斂 斃 斄 斅 斆 文 斈 斉 斊 斋 斌 斍 斎 斏 斐 斑 斒 斓 斔 斕 斖 斗 斘 料 斚 斛 斜 斝 斞 斟 斠 斡 斢 斣 斤 斥 斦 斧 斨 斩 斪 斫 斬 断 斮 斯 新 斱 斲 斳 斴 斵 斶 斷 斸 方 斺 斻 於 施 斾 斿 旀 旁 旂 旃 旄 旅 旆 旇 旈 旉 旊 旋 旌 旍 旎 族 旐 旑 旒 旓 旔 旕 旖 旗 旘 旙 旚 旛 旜 旝 旞 旟 无 旡 既 旣 旤 日 旦 旧 旨 早 旪 旫 旬 旭 旮 旯 旰 旱 旲 旳 旴 旵 时 旷 旸 旹 旺 旻 旼 旽 旾 旿 昀 昁 昂 昃 昄 昅 昆 昇 昈 昉 昊 昋 昌 昍 明 昏 昐 昑 昒 易 昔 昕 昖 昗 昙 昚 昛 昜 昝 昞 星 映 昡 昢 昣 昤 春 昦 昧 昨 昩 昪 昫 昬 昭 昮 是 昰 昱 昲 昳 昴 昵 昶 昷 昸 昹 昺 昻 昼 昽 显 昿 晀 晁 时 晃 晄 晅 晆 晇 晈 晉 晊 晋 晌 晍 晎 晏 晐 晑 晒 晓 晔 晕 晖 晗 晘 晙 晚 晛 晜 晝 晞 晟 晠 晡 晢 晣 晤 晥 晦 晧 晨 晩 晪 晫 晬 晭 普 景 晰 晱 晲 晳 晴 晵 晶 晷 晸 晹 智 晻 晼 晽 晾 晿 暀 暁 暂 暃 暄 暅 暆 暇 暈 暉 暊 暋 暌 暍 暎 暏 暐 暑 暒 暓 暔 暕 暖 暗 暘 暙 暚 暛 暜 暝 暞 暟 暠 暡 暢 暣 暤 暥 暦 暧 暨 暩 暪 暫 暬 暭 暮 暯 暰 暱 暲 暳 暴 暵 暶 暷 暸 暹 暺 暻 暼 暽 暾 暿 曀 曁 曂 曃 曄 曅 曆 曇 曈 曉 曊 曋 曌 曍 曎 曏 曐 曑 曒 曓 曔 曕 曖 曗 曘 曙 曚 曛 曜 曝 曞 曟 曠 曡 曢 曣 曤 曥 曦 曧 曨 曩 曪 曫 曬 曭 曮 曯 曰 曱 曲 曳 更 曵 曶 曷 書 曹 曺 曻 曼 曽 曾 替 最 朁 朂 會 朄 朅 朆 朇 月 有 朊 朋 朌 服 朎 朏 朐 朑 朒 朓 朔 朕 朖 朗 朘 朙 朚 望 朜 朝 朞 期 朠 朡 朢 朣 朤 朥 朦 朧 木 朩 未 末 本 札 朮 术 朰 朱 朲 朳 朴 朵 朶 朷 朸 朹 机 朻 朼 朽 朾 朿 杀 杁 杂 权 杄 杅 杆 杇 杈 杉 杊 杋 杌 杍 李 杏 材 村 杒 杓 杔 杕 杖 杗 杘 杙 杚 杛 杜 杝 杞 束 杠 条 杢 杣 杤 来 杦 杧 杨 杩 杪 杫 杬 杭 杮 杯 杰 東 杲 杳 杴 杵 杶 杷 杸 杹 杺 杻 杼 杽 松 枀 极 枂 枃 构 枅 枆 枇 枈 枉 枊 枋 枌 枍 枎 枏 析 枑 枒 枓 枔 枕 枖 林 枘 枙 枚 枛 果 枝 枞 枟 枠 枡 枢 枣 枤 枥 枦 枧 枨 枩 枪 枫 枬 枭 枮 枯 枰 枱 枲 枳 枴 枵 架 枷 枸 枹 枺 枻 枼 枽 枾 枿 柀 柁 柂 柃 柄 柅 柆 柇 柈 柉 柊 柋 柌 柍 柎 柏 某 柑 柒 染 柔 柕 柖 柗 柘 柙 柚 柛 柜 柝 柞 柟 柠 柡 柢 柣 柤 查 柦 柧 柨 柩 柪 柫 柬 柭 柮 柯 柰 柱 柲 柳 柴 柵 柶 柷 柸 柹 柺 査 柼 柽 柾 柿 栀 栁 栂 栃 栄 栅 栆 标 栈 栉 栊 栋 栌 栍 栎 栏 栐 树 栒 栓 栔 栕 栖 栗 栘 栙 栚 栛 栜 栝 栞 栟 栠 校 栢 栣 栤 栥 栦 栧 栨 栩 株 栫 栬 栭 栮 栯 栰 栱 栲 栳 栴 栵 栶 樣 核 根 栺 栻 格 栽 栾 栿 桀 桁 桂 桃 桄 桅 框 桇 案 桉 桊 桋 桌 桍 桎 桏 桐 桑 桒 桓 桔 桕 桖 桗 桘 桙 桚 桛 桜 桝 桞 桟 桠 桡 桢 档 桤 桥 桦 桧 桨 桩 桪 桫 桬 桭 桮 桯 桰 桱 桲 桳 桴 桵 桶 桷 桸 桹 桺 桻 桼 桽 桾 桿 梀 梁 梂 梃 梄 梅 梆 梇 梈 梉 梊 梋 梌 梍 梎 梏 梐 梑 梒 梓 梔 梕 梖 梗 梘 梙 梚 梛 梜 條 梞 梟 梠 梡 梢 梣 梤 梥 梦 梧 梨 梩 梪 梫 梬 梭 梮 梯 械 梱 梲 梳 梴 梵 梶 梷 梸 梹 梺 梻 梼 梽 梾 梿 检 棁 棂 棃 棄 棅 棆 棇 棈 棉 棊 棋 棌 棍 棎 棏 棐 棑 棒 棓 棔 棕 棖 棗 棘 棙 棚 棛 棜 棝 棞 棟 棠 棡 棢 棣 棤 棥 棦 棧 棨 棩 棪 棫 棬 棭 森 棯 棰 棱 棲 棳 棴 棵 棶 棷 棸 棹 棺 棻 棼 棽 棾 棿 椀 椁 椂 椃 椄 椅 椆 椇 椈 椉 椊 椋 椌 植 椎 椏 椐 椑 椒 椓 椔 椕 椖 椗 椘 椙 椚 椛 検 椝 椞 椟 椠 椡 椢 椣 椤 椥 椦 椧 椨 椩 椪 椫 椬 椭 椮 椯 椰 椱 椲 椳 椴 椵 椶 椷 椸 椹 椺 椻 椼 椽 椾 椿 楀 楁 楂 楃 楄 楅 楆 楇 楈 楉 楊 楋 楌 楍 楎 楏 楐 楑 楒 楓 楔 楕 楖 楗 楘 楙 楚 楛 楜 楝 楞 楟 楠 楡 楢 楣 楤 楥 楦 楧 楨 楩 楪 楫 楬 業 楮 楯 楰 楱 楲 楳 楴 極 楶 楷 楸 楹 楺 楻 楼 楽 楾 楿 榀 榁 概 榃 榄 榅 榆 榇 榈 榉 榊 榋 榌 榍 榎 榏 榐 榑 榒 榓 榔 榕 榖 榗 榘 榙 榚 榛 榜 榝 榞 榟 榠 榡 榢 榣 榤 榥 榦 榧 榨 榩 榪 榫 榬 榭 榮 榯 榰 榱 榲 榳 榴 榵 榶 榷 榸 榹 榺 榻 榼 榽 榾 榿 槀 槁 樂 槃 槄 槅 槆 槇 槈 槉 槊 構 槌 槍 槎 槏 槐 槑 槒 槓 槔 槕 槖 槗 様 槙 槚 槛 槜 槝 槞 槟 槠 槡 槢 槣 槤 槥 槦 槧 槨 槩 槪 槫 槬 槭 槮 槯 槰 槱 槲 槳 槴 槵 槶 槷 槸 槹 槺 槻 槼 槽 槾 槿 樀 樁 樂 樃 樄 樅 樆 樇 樈 樉 樊 樋 樌 樍 樎 樏 樐 樑 樒 樓 樔 樕 樖 樗 樘 標 樚 樛 樜 樝 樞 樟 樠 模 樢 樣 樤 樥 樦 樧 樨 権 橫 樫 樬 樭 樮 樯 樰 樱 樲 樳 樴 樵 樶 樷 樸 樹 樺 樻 樼 樽 樾 樿 橀 橁 橂 橃 橄 橅 橆 橇 橈 橉 橊 橋 橌 橍 橎 橏 橐 橑 橒 橓 橔 橕 橖 橗 橘 橙 橚 橛 橜 橝 橞 機 橠 橡 橢 橣 橤 橥 橦 橧 橨 橩 橪 橫 橬 橭 橮 橯 橰 橱 橲 橳 橴 橵 橶 橷 橸 橹 橺 橻 橼 橽 橾 橿 檀 檁 檂 檃 檄 檅 檆 檇 檈 檉 檊 檋 檌 檍 檎 檏 檐 檑 檒 檓 檔 檕 檖 檗 檘 檙 檚 檛 檜 檝 檞 檟 檠 檡 檢 檣 檤 檥 檦 檧 檨 檩 檪 檫 檬 檭 檮 檯 檰 檱 檲 檳 檴 檵 檶 檷 檸 檹 檺 檻 檼 檽 檾 檿 櫀 櫁 櫂 櫃 櫄 櫅 櫆 櫇 櫈 櫉 櫊 櫋 櫌 櫍 櫎 櫏 櫐 櫑 櫒 櫓 櫔 櫕 櫖 櫗 櫘 櫙 櫚 櫛 櫜 櫝 櫞 櫟 櫠 櫡 櫢 櫣 櫤 櫥 櫦 櫧 櫨 櫩 櫪 櫫 櫬 櫭 櫮 櫯 櫰 櫱 櫲 櫳 櫴 櫵 櫶 櫷 櫸 櫹 櫺 櫻 櫼 櫽 櫾 櫿 欀 欁 欂 欃 欄 欅 欆 欇 欈 欉 權 欋 欌 欍 欎 欏 欐 欑 欒 欓 欔 欕 欖 欗 欘 欙 欚 欛 欜 欝 欞 欟 欠 次 欢 欣 欤 欥 欦 欧 欨 欩 欪 欫 欬 欭 欮 欯 欰 欱 欲 欳 欴 欵 欶 欷 欸 欹 欺 欻 欼 欽 款 欿 歀 歁 歂 歃 歄 歅 歆 歇 歈 歉 歊 歋 歌 歍 歎 歏 歐 歑 歒 歓 歔 歕 歖 歗 歘 歙 歚 歛 歜 歝 歞 歟 歠 歡 止 正 此 步 武 歧 歨 歩 歪 歫 歬 歭 歮 歯 歰 歱 歳 歳 歴 歵 歶 歷 歸 歹 歺 死 歼 歽 歾 歿 殀 殁 殂 殃 殄 殅 殆 殇 殈 殉 殊 残 殌 殍 殎 殏 殐 殑 殒 殓 殔 殕 殖 殗 殘 殙 殚 殛 殜 殝 殞 殟 殠 殡 殢 殣 殤 殥 殦 殧 殨 殩 殪 殫 殬 殭 殮 殯 殰 殱 殲 殳 殴 段 殶 殷 殸 殹 殺 殻 殼 殽 殾 殿 毀 毁 毂 毃 毄 毅 毆 毇 毈 毉 毊 毋 毌 母 毎 毐 毑 毒 毓 比 毕 毖 毗 毘 毙 毚 毛 毜 毝 毞 毟 毠 毡 毢 毣 毤 毥 毦 毧 毨 毩 毪 毫 毬 毭 毮 毯 毰 毱 毲 毳 毴 毵 毶 毷 毸 毹 毺 毻 毼 毽 毾 毿 氀 氁 氂 氃 氄 氅 氆 氇 氈 氉 氊 氋 氌 氍 氎 氏 氐 民 氒 氓 气 氕 氖 気 氘 氙 氚 氛 氜 氝 氞 氟 氠 氡 氢 氣 氤 氥 氦 氧 氨 氩 氪 氫 氬 氭 氮 氯 氰 氱 氲 氳 水 氵 氶 氷 永 氹 氺 氻 氼 氽 氾 氿 汀 汁 求 汃 汄 汅 汆 汇 汈 汉 汊 汋 汌 汍 汎 汏 汐 汑 汒 汓 汔 汕 汖 汗 汘 汙 汚 汛 汜 汝 汞 江 池 污 汢 汣 汤 汥 汦 汧 汨 汩 汪 汫 汬 汭 汮 汯 汰 汱 汲 汳 汴 汵 汶 汷 汸 汹 決 汻 汼 汽 汾 汿 沀 沁 沂 沃 沄 沅 沆 沇 沈 沉 沊 沋 沌 沍 沎 沏 沐 沑 沒 沓 沔 沕 沖 沗 沘 沙 沚 沛 沜 沝 沞 沟 沠 没 沢 沣 沤 沥 沦 沧 沨 沩 沪 沫 沬 沭 沮 沯 沰 沱 沲 河 沴 沵 沶 沷 沸 油 沺 治 沼 沽 沾 沿 泀 況 泂 泃 泄 泅 泆 泇 泈 泉 泊 泋 泌 泍 泎 泏 泐 泑 泒 泓 泔 法 泖 泗 泘 泙 泚 泛 泜 泝 泞 泟 泠 泡 波 泣 泤 泥 泦 泧 注 泩 泪 泫 泬 泭 泮 泯 泰 泱 泲 泳 泴 泵 泶 泷 泸 泹 泺 泻 泼 泽 泾 泿 洀 洁 洂 洃 洄 洅 洆 洇 洈 洉 洊 洋 洌 洍 洎 洏 洐 洑 洒 洓 洔 洕 洖 洗 洘 洙 洚 洛 洜 洝 洞 洟 洠 洡 洢 洣 洤 津 洦 洧 洨 洩 洪 洫 洬 洭 洮 洯 洰 洱 洲 洳 洴 洵 洶 洷 洸 洹 洺 活 洼 洽 派 洿 浀 流 浂 浃 浄 浅 浆 浇 浈 浉 浊 测 浌 浍 济 浏 浐 浑 浒 浓 浔 浕 冲 浗 浘 浙 浚 浛 浜 浝 浞 浟 浠 浡 浢 浣 浤 浥 浦 浧 浨 浩 浪 浫 浬 浭 浮 浯 浰 浱 浲 浳 浴 浵 浶 海 浸 浹 浺 浻 浼 浽 浾 浿 涀 涁 涂 涃 涄 涅 涆 涇 消 涉 涊 涋 涌 涍 涎 涏 涐 涑 涒 涓 涔 涕 涖 涗 涘 涙 涚 涛 涜 涝 涞 涟 涠 涡 涢 涣 涤 涥 润 涧 涨 涩 涪 涫 涬 涭 涮 涯 液 涰 涱 液 涳 涴 涵 涶 涷 涸 涹 涺 涻 涼 涽 涾 涿 淀 淁 淂 淃 淄 淅 淆 淇 淈 淉 淊 淋 淌 淍 淎 淏 淐 淑 淒 淓 淔 淕 淖 淗 淘 淙 淚 淛 淜 淝 淞 淟 淠 淡 淢 淣 淤 淥 淦 淧 淨 淩 淪 淫 淬 淭 淮 淯 淰 深 淲 淳 淴 淵 淶 混 淸 淹 淺 添 淼 淽 淾 淿 渀 渁 渂 渃 渄 淸 渆 渇 済 渉 渊 渋 渌 渍 渎 渏 渐 渑 渒 渓 渔 渕 渖 渗 渘 渙 渚 減 渜 渝 渞 渟 渠 渡 渢 渣 渤 渥 渦 渧 渨 温 渪 渫 測 渭 渮 港 渰 渱 渲 渳 渴 渵 渶 渷 游 渹 渺 渻 渼 渽 渾 渿 湀 湁 湂 湃 湄 湅 湆 湇 湈 湉 湊 湋 湌 湍 湎 湏 湐 湑 湒 湓 湔 湕 湖 湗 湘 湙 湚 湛 湜 湝 湞 湟 湠 湡 湢 湣 湤 湥 湦 湧 湨 湩 湪 湫 湬 湭 湮 湯 湰 湱 湲 湳 湴 湵 湶 湷 湸 湹 湺 湻 湼 湽 湾 湿 満 溁 溂 溃 溄 溅 溆 溇 溈 溉 溊 溋 溌 溍 溎 溏 源 溑 溒 溓 溔 溕 準 溗 溘 溙 溚 溛 溜 溝 溞 溟 溠 溡 溢 溣 溤 溥 溦 溧 溨 溩 溪 溫 溬 溭 溮 溯 溰 溱 溲 溳 溴 溵 溶 溷 溸 溹 溺 溻 溼 溽 溾 溿 滀 滁 滂 滃 滄 滅 滆 滇 滈 滉 滊 滋 滌 滍 滎 滏 滐 滑 滒 滓 滔 滕 滖 滗 滘 滙 滚 滛 滜 滝 滞 滟 滠 满 滢 滣 滤 滥 滦 滧 滨 滩 滪 滫 滬 滭 滮 滯 滰 滱 滲 滳 滴 滵 滶 滷 滸 滹 滺 滻 滼 滽 滾 滿 漁 漂 漃 漄 漅 漆 漇 漈 漉 漊 漋 漌 漍 漎 漏 漐 漑 漒 漓 演 漕 漖 漗 漘 漙 漚 漛 漜 漝 漞 漟 漠 漡 漢 漣 漤 漥 漦 漧 漨 漩 漪 漫 漬 漭 漮 漯 漰 漱 漲 漳 漴 漵 漶 漷 漸 漹 漺 漻 漼 漽 漾 漿 潀 潁 潂 潃 潄 潅 潆 潇 潈 潉 潊 潋 潌 潍 潎 潏 潐 潑 潒 潓 潔 潕 潖 潗 潘 潙 潚 潛 潜 潝 潞 潟 潠 潡 潢 潣 潤 潥 潦 潧 潨 潩 潪 潫 潬 潭 潮 潮 潯 潰 潱 潲 潳 潴 潵 潶 潷 潸 潹 潺 潻 潼 潽 潾 潿 澀 澁 澂 澃 澄 澅 澆 澇 澈 澉 澊 澋 澌 澍 澎 澏 澐 澑 澒 澓 澔 澕 澖 澗 澘 澙 澚 澛 澜 澝 澞 澟 澠 澡 澢 澣 澤 澥 澦 澧 澨 澩 澪 澫 澬 澭 澮 澯 澰 澱 澲 澳 澴 澵 澶 澷 澸 澹 澺 澻 澼 澽 澾 澿 激 濁 濂 濃 濄 濅 濆 濇 濈 濉 濊 濋 濌 濍 濎 濏 濐 濑 濒 濓 濔 濕 濖 濗 濘 濙 濚 濛 濜 濝 濞 濟 濠 濡 濢 濣 濤 濥 濦 濧 濨 濩 濪 濫 濬 濭 濮 濯 濰 濱 濲 濳 濴 濵 濶 濷 濸 濹 濺 濻 濼 濽 濾 濿 瀀 瀁 瀂 瀃 瀄 瀅 瀆 瀇 瀈 瀉 瀊 瀋 瀌 瀍 瀎 瀏 瀐 瀑 瀒 瀓 瀔 瀕 瀖 瀗 瀘 瀙 瀚 瀛 瀜 瀝 瀞 瀟 瀠 瀡 瀢 瀣 瀤 瀥 瀦 瀧 瀨 瀩 瀪 瀫 瀬 瀭 瀮 瀯 瀰 瀱 瀲 瀳 瀴 瀵 瀶 瀷 瀸 瀹 瀺 瀻 瀼 瀽 瀾 瀿 灀 灁 灂 灃 灄 灅 灆 灇 灈 灉 灊 灋 灌 灍 灎 灏 灐 灑 灒 灓 灔 灕 灖 灗 灘 灙 灚 灛 灜 灝 灞 灟 灠 灡 灢 灣 灤 灥 灦 灧 灨 灩 灪 火 灭 灮 灯 灰 灱 灲 灳 灴 灵 灶 灷 灸 灹 灺 灻 灼 災 灾 灿 炀 炁 炂 炃 炄 炅 炆 炇 炈 炉 炊 炋 炌 炍 炎 炏 炐 炑 炒 炓 炔 炕 炖 炗 炘 炙 炚 炛 炜 炝 炞 炟 炠 炡 炢 炣 炤 炥 炦 炧 炨 炩 炪 炫 炬 炭 炮 炯 炰 炱 炲 炳 炴 炵 炶 炷 炸 点 為 炻 炼 炽 炾 炿 烀 烁 烂 烃 烄 烅 烆 烇 烈 烉 烊 烋 烌 烍 烎 烏 烐 烑 烒 烓 烔 烕 烖 烗 烘 烙 烚 烛 烜 烝 烞 烟 烠 烡 烢 烣 烤 烥 烦 烧 烨 烩 烪 烫 烬 热 烮 烯 烰 烱 烲 烳 烴 烵 烶 烷 烸 烹 烺 烻 烼 烽 烾 烿 焀 焁 焂 焃 焄 焅 焆 焇 焈 焉 焊 焋 焌 焍 焎 焏 焐 焑 焒 焓 焔 焕 焖 焗 焘 焙 焚 焛 焜 焝 焞 焟 焠 無 焢 焣 焤 焥 焦 焧 焨 焩 焪 焫 焬 焭 焮 焯 焰 焱 焲 焳 焴 焵 然 焷 焸 焹 焺 焻 焼 焽 焾 焿 煀 煁 煂 煃 煄 煅 煆 煇 煈 煉 煊 煋 煌 煍 煎 煏 煐 煑 煒 煓 煔 煕 煖 煗 煘 煙 煚 煛 煜 煝 煞 煟 煠 煡 煢 煣 煤 煥 煦 照 煨 煩 煪 煫 煬 煭 煮 煯 煰 煱 煲 煳 煴 煵 煶 煷 煸 煹 煺 煻 煼 煽 煾 煿 熀 熁 熂 熃 熄 熅 熆 熇 熈 熉 熊 熋 熌 熍 熎 熏 熐 熑 熒 熓 熔 熕 熖 熗 熘 熙 熚 熛 熜 熝 熞 熟 熠 熡 熢 熣 熤 熥 熦 熧 熨 熩 熪 熫 熬 熭 熮 熯 熰 热 熲 熳 熴 熵 熶 熷 熸 熹 熺 熻 熼 熽 熾 熿 燀 燁 燂 燃 燄 燅 燆 燇 燈 燉 燊 燋 燌 燍 燎 燏 燐 燑 燒 燓 燔 燕 燖 燗 燘 燙 燚 燛 燜 燝 燞 營 燠 燡 燢 燣 燤 燥 燦 燧 燨 燩 燪 燫 燬 燭 燮 燯 燰 燱 燲 燳 燴 燵 燶 燷 燸 燹 燺 燻 燼 燽 燾 燿 爀 爁 爂 爃 爄 爅 爆 爇 爈 爉 爊 爋 爌 爍 爎 爏 爐 爑 爒 爓 爔 爕 爖 爗 爘 爙 爚 爛 爜 爝 爞 爟 爠 爡 爢 爣 爤 爥 爦 爧 爨 爩 爪 爫 爬 爭 爮 爯 爰 爱 爲 爳 爴 爵 父 爷 爸 爹 爺 爻 爼 爽 爾 爿 牀 牁 牂 牃 牄 牅 牆 片 版 牉 牊 牋 牌 牍 牎 牏 牐 牑 牒 牓 牔 牕 牖 牗 牘 牙 牚 牛 牜 牝 牞 牟 牠 牡 牢 牣 牤 牥 牦 牧 牨 物 牪 牫 牬 牭 牮 牯 牰 牱 牲 牳 牴 牵 牶 牷 牸 特 牺 牻 牼 牽 牾 牿 犀 犁 犂 犃 犄 犅 犆 犇 犈 犉 犊 犋 犌 犍 犎 犏 犐 犑 犒 犓 犔 犕 犖 犗 犘 犙 犚 犛 犜 犝 犞 犟 犠 犡 犢 犣 犤 犥 犦 犧 犨 犩 犪 犫 犬 犭 犮 犯 犰 犱 犲 犳 犴 犵 状 犷 犸 犹 犺 犻 犼 犽 犾 犿 狀 狁 狂 狃 狄 狅 狆 狇 狈 狉 狊 狋 狌 狍 狎 狏 狐 狑 狒 狓 狔 狕 狖 狗 狘 狙 狚 狛 狜 狝 狞 狟 狠 狡 狢 狣 狤 狥 狦 狧 狨 狩 狪 狫 独 狭 狮 狯 狰 狱 狲 狳 狴 狵 狶 狷 狸 狹 狺 狻 狼 狽 狾 狿 猀 猁 猂 猃 猄 猅 猆 猇 猈 猉 猊 猋 猌 猍 猎 猏 猐 猑 猒 猓 猔 猕 猖 猗 猘 猙 猚 猛 猜 猝 猞 猟 猠 猡 猢 猣 猤 猥 猦 猧 猨 猩 猪 猫 猬 猭 献 猯 猰 猱 猲 猳 猴 猵 猶 猷 猸 猹 猺 猻 猼 猽 猾 猿 瀀 瀁 瀂 瀃 瀄 瀅 瀆 瀇 瀈 瀉 瀊 瀋 瀌 瀍 瀎 瀏 瀐 瀑 瀒 瀓 瀔 瀕 瀖 瀗 瀘 瀙 瀚 瀛 瀜 瀝 瀞 瀟 瀠 瀡 瀢 瀣 瀤 瀥 瀦 瀧 瀨 瀩 瀪 瀫 瀬 瀭 瀮 瀯 瀰 瀱 瀲 瀳 瀴 瀵 瀶 瀷 瀸 瀹 瀺 瀻 瀼 瀽 瀾 瀿 𝔄 𝔅 ℭ 𝔇 𝔈 𝔉 𝔊 ℌ ℑ 𝔍 𝔎 𝔏 𝔐 𝔑 𝔒 𝔓 𝔔 ℜ 𝔖 𝔗 𝔘 𝔙 𝔚 𝔛 𝔜 ℨ 𝔞 𝔟 𝔠 𝔡 𝔢 𝔣 𝔤 𝔥 𝔦 𝔧 𝔨 𝔩 𝔪 𝔫 𝔬 𝔭 𝔮 𝔯 𝔰 𝔱 𝔲 𝔳 𝔴 𝔵 𝔶 𝔷 𝒜 ℬ 𝒞 𝒟 ℰ ℱ 𝒢 ℋ ℐ 𝒥 𝒦 ℒ ℳ 𝒩 𝒪 𝒫 𝒬 ℛ 𝒮 𝒯 𝒰 𝒱 𝒲 𝒳 𝒴 𝒵 𝒶 𝒷 𝒸 𝒹 ℯ 𝒻 ℊ 𝒽 𝒾 𝒿 𝓀 𝓁 𝓂 𝓃 ℴ 𝓅 𝓆 𝓇 𝓈 𝓉 𝓊 𝓋 𝓌 𝓍 𝓎 𝓏 𝕬 𝕭 𝕮 𝕯 𝕰 𝕱 𝕲 𝕳 𝕴 𝕵 𝕶 𝕷 𝕸 𝕹 𝕺 𝕻 𝕼 𝕽 𝕾 𝕿 𝖀 𝖁 𝖂 𝖃 𝖄 𝖅 𝖆 𝖇 𝖈 𝖉 𝖊 𝖋 𝖌 𝖍 𝖎 𝖏 𝖐 𝖑 𝖒 𝖓 𝖔 𝖕 𝖖 𝖗 𝖘 𝖙 𝖚 𝖛 𝖜 𝖝 𝖞 𝖟`;
+
+    const parsedUserSymbols = [...new Set(USER_UNICODE_RAW.trim().split(/\s+/).filter(Boolean))];
+    const cjkItems = parsedUserSymbols.filter(ch => /[\u3400-\u9fff]/.test(ch));
+    const frakturScriptItems = parsedUserSymbols.filter(ch => /[\u{1D504}-\u{1D59F}\u{1D49C}-\u{1D503}\u2100-\u214F]/u.test(ch));
+    const nonCjkItems = parsedUserSymbols.filter(ch => !/[\u3400-\u9fff]/.test(ch) && !frakturScriptItems.includes(ch));
+
+    const UNICODE_CATS = {
+      allUser: { label: "الكل (قائمتك)", items: parsedUserSymbols },
+      pubgSpecial: { label: "أقواس ورموز ببجي", items: nonCjkItems },
+      fancyLatin: { label: "حروف قوطية ومزخرفة", items: frakturScriptItems },
+      stars: { label: "نجوم وتيجان", items: ["★","☆","✦","✧","✪","✫","✬","✭","✮","✯","♛","♔","♕","♚","✺","❂","✿","❀","✾","⚘","☀","☽","☾","☼","⚡","🔥"] },
+      cjk: { label: "حروف صينية / كانجي", items: cjkItems }
+    };
+    let activeUniCat = "allUser";
+
     let activePreset = AI_PRESETS[0], state = null, baseSnapshot = null;
+    let activeVaultCat = "all";
     let tabMode = "lens", adsEnabled = true, activeScopeKey = "x8", filledOnly = false, ownerUnlocked = false;
     let deviceFactor = 1.0, weaponKey = "none";
     const completedScopes = new Set(), calibHistory = [], copyStore = new Map();
@@ -767,13 +838,51 @@
       try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ presetId: activePreset.id, state, adsEnabled, activeScopeKey, deviceFactor, weaponKey })); } catch {}
     }
 
+    function renderVault() {
+      const list = AI_PRESETS.filter(p => activeVaultCat === "all" || p.tags.includes(activeVaultCat));
+      document.getElementById("vaultCountBadge").textContent = `المعروض: ${list.length} / 100`;
+      const grid = document.getElementById("sensVaultGrid");
+      grid.innerHTML = list.map(p => {
+        const isActive = p.id === activePreset.id;
+        return `<div class="sens-slot-card ${isActive ? "active" : ""}" data-id="${p.id}">
+          <div class="slot-head">
+            <span class="slot-num">#${p.id}</span>
+            <span class="slot-type">${p.gyroMode === "gyro" ? "Gyro" : "NoGyro"}</span>
+          </div>
+          <div class="slot-title">${escapeHtml(p.title)}</div>
+          <div class="slot-actions">
+            <button type="button" class="slot-btn apply" data-apply="${p.id}">تطبيق</button>
+            <button type="button" class="slot-btn" data-copy-preset="${p.id}">نسخ</button>
+          </div>
+        </div>`;
+      }).join("");
+
+      grid.querySelectorAll("[data-apply]").forEach(btn => btn.addEventListener("click", e => {
+        e.stopPropagation();
+        const p = AI_PRESETS.find(x => x.id === Number(btn.dataset.apply));
+        if (p) { loadPreset(p); showToast(`تم تطبيق الحساسية #${p.id}`); }
+      }));
+      grid.querySelectorAll("[data-copy-preset]").forEach(btn => btn.addEventListener("click", async e => {
+        e.stopPropagation();
+        const p = AI_PRESETS.find(x => x.id === Number(btn.dataset.copyPreset));
+        if (!p) return;
+        const txt = `Preset #${p.id} (${p.title}) | CAM: ${p.cam.join(",")} | ADS: ${p.ads.join(",")} | GYRO: ${p.gyro.join(",")}`;
+        try { await navigator.clipboard.writeText(txt); } catch {}
+        showToast(`تم نسخ قيم الحساسية #${p.id} ✓`);
+      }));
+      grid.querySelectorAll(".sens-slot-card").forEach(card => card.addEventListener("click", () => {
+        const p = AI_PRESETS.find(x => x.id === Number(card.dataset.id));
+        if (p) { loadPreset(p); showToast(`تم اختيار الخانة #${p.id}`); }
+      }));
+    }
+
     function loadPreset(preset, customState = null) {
       activePreset = preset;
       baseSnapshot = { cam: toMap(preset.cam), ads: toMap(preset.ads), gyro: toMap(preset.gyro), adsGyro: toMap(preset.adsGyro), free: { tppChar: preset.free[0], parachuting: preset.free[1], fppChar: preset.free[2] } };
       state = customState ? JSON.parse(JSON.stringify(customState)) : JSON.parse(JSON.stringify(baseSnapshot));
       document.getElementById("presetSelect").value = preset.id;
-      document.getElementById("activePresetLabel").textContent = `البروفايل: ${preset.title}`;
-      renderGenerator(); renderCalibration(); saveDraft();
+      document.getElementById("activePresetLabel").textContent = `البروفايل: #${preset.id} — ${preset.title}`;
+      renderVault(); renderGenerator(); renderCalibration(); saveDraft();
     }
 
     function applyDeviceAndWeapon() {
@@ -786,7 +895,7 @@
         if (baseSnapshot.gyro[k] > 5) state.gyro[k] = Math.max(1, Math.min(400, Math.round(baseSnapshot.gyro[k] * deviceFactor)));
         if (baseSnapshot.adsGyro[k] > 5) state.adsGyro[k] = Math.max(1, Math.min(400, Math.round(baseSnapshot.adsGyro[k] * eff)));
       });
-      renderGenerator(); saveDraft(); showToast("تم تطبيق المعايرة بدون تراكم");
+      renderGenerator(); renderCalibration(); saveDraft(); showToast("تم تطبيق المعايرة بدون تراكم");
     }
 
     function renderRows(targetId, group, keys, labels, badgeClass, maxVal) {
@@ -800,12 +909,12 @@
       el.querySelectorAll(".step-btn").forEach(btn => btn.addEventListener("click", () => {
         const g = btn.dataset.g, k = btn.dataset.k, d = Number(btn.dataset.d), m = Number(btn.dataset.m);
         state[g][k] = Math.max(1, Math.min(m, state[g][k] + d));
-        renderGenerator(); saveDraft();
+        renderGenerator(); renderCalibration(); saveDraft();
       }));
       el.querySelectorAll("input[type='range']").forEach(inp => inp.addEventListener("input", () => {
         const g = inp.dataset.g, k = inp.dataset.k, m = Number(inp.dataset.m);
         state[g][k] = Math.max(1, Math.min(m, Number(inp.value) || 1));
-        renderGenerator(); saveDraft();
+        renderGenerator(); renderCalibration(); saveDraft();
       }));
     }
 
@@ -819,9 +928,18 @@
       renderRows("freeLookRows", "free", FREE_KEYS, FREE_LABELS, "gold", 300);
     }
 
+    document.querySelectorAll("#sensCategoryFilters .filter-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#sensCategoryFilters .filter-chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeVaultCat = chip.dataset.cat;
+        renderVault();
+      });
+    });
+
     function buildReport() {
       const sec = (g, t) => `[${t}]\n` + KEYS.map(k => `  ├─ ${KEY_LABELS[k]} ───► ${state[g][k]}%`).join("\n");
-      return ["▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬","⚡ SENSIAI PRO — SAVED PRESET REPORT ⚡",`🎯 PRESET :: ${activePreset.title} 🔥`,sec("cam","CAMERA SENSITIVITY"),adsEnabled?sec("ads","ADS SENSITIVITY"):"[ADS :: OFF]",sec("gyro","GYROSCOPE SENSITIVITY"),adsEnabled?sec("adsGyro","ADS GYROSCOPE SENSITIVITY"):"[ADS GYRO :: OFF]","▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬"].join("\n");
+      return ["▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬","⚡ SENSIAI PRO — SAVED PRESET REPORT ⚡",`🎯 PRESET #${activePreset.id} :: ${activePreset.title} 🔥`,sec("cam","CAMERA SENSITIVITY"),adsEnabled?sec("ads","ADS SENSITIVITY"):"[ADS :: OFF]",sec("gyro","GYROSCOPE SENSITIVITY"),adsEnabled?sec("adsGyro","ADS GYROSCOPE SENSITIVITY"):"[ADS GYRO :: OFF]","▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬"].join("\n");
     }
 
     function showDrawer(title, text) {
@@ -829,6 +947,93 @@
       document.getElementById("drawerContent").textContent = text;
       document.getElementById("drawerBox").style.display = "block";
     }
+
+    function applyFrame(txt) {
+      const f = document.getElementById("decoFrameSelect").value;
+      if (f === "none") return txt;
+      const [l, r] = f.split("|");
+      return `${l}${txt}${r}`;
+    }
+
+    function renderDeco() {
+      const raw = (document.getElementById("decoInput").value || "AMER ROK").trim();
+      const cat = document.getElementById("decoCatFilter").value;
+      const list = DECO_STYLES.filter(s => cat === "all" || s.cat === cat);
+      document.getElementById("decoCountBadge").textContent = `الأنماط: ${list.length}`;
+      const grid = document.getElementById("decoGrid");
+      grid.innerHTML = list.map((s, i) => {
+        const out = applyFrame(s.fn(raw));
+        const key = `d-${i}`;
+        copyStore.set(key, out);
+        return `<article class="deco-card">
+          <div class="deco-meta"><span>${escapeHtml(s.name)}</span><span>${out.length} حرف</span></div>
+          <div class="deco-out">${escapeHtml(out)}</div>
+          <div class="deco-actions">
+            <button type="button" class="pill-btn primary" data-copy-deco="${key}">نسخ</button>
+            <button type="button" class="pill-btn" data-send-slot="${key}">إرسال لخانة المشرف</button>
+          </div>
+        </article>`;
+      }).join("");
+      grid.querySelectorAll("[data-copy-deco]").forEach(b => b.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(copyStore.get(b.dataset.copyDeco)); } catch {}
+        showToast("تم نسخ الاسم المزخرف ✓");
+      }));
+      grid.querySelectorAll("[data-send-slot]").forEach(b => {
+        b.addEventListener("click", () => {
+          const val = copyStore.get(b.dataset.sendSlot);
+          document.getElementById("editName").value = val;
+          switchTab("mainPage");
+          document.getElementById("ownerEditBox").classList.add("open");
+          showToast("تم وضع الاسم في حقل خانة المشرف");
+        });
+      });
+    }
+
+    function renderUnicode() {
+      const catsEl = document.getElementById("unicodeCats");
+      catsEl.innerHTML = Object.entries(UNICODE_CATS).map(([k, v]) =>
+        `<button type="button" class="pill-btn ${k === activeUniCat ? "active" : ""}" data-unicat="${k}">${v.label} (${v.items.length})</button>`
+      ).join("");
+      catsEl.querySelectorAll("[data-unicat]").forEach(b => b.addEventListener("click", () => { activeUniCat = b.dataset.unicat; renderUnicode(); }));
+
+      const q = (document.getElementById("unicodeSearchInput")?.value || "").trim();
+      const baseItems = UNICODE_CATS[activeUniCat]?.items || [];
+      const items = q ? baseItems.filter(sym => sym.includes(q)) : baseItems;
+      document.getElementById("unicodeCountBadge").textContent = `الرموز: ${items.length}`;
+
+      const gridEl = document.getElementById("unicodeGrid");
+      gridEl.innerHTML = items.map(sym => `<button type="button" class="uni-btn" data-sym="${escapeHtml(sym)}" title="إضافة ${escapeHtml(sym)}">${escapeHtml(sym)}</button>`).join("");
+      gridEl.querySelectorAll("[data-sym]").forEach(b => b.addEventListener("click", () => {
+        const inp = document.getElementById("uniComposeInput");
+        inp.value += b.dataset.sym;
+        showToast(`أُضيف ${b.dataset.sym}`);
+      }));
+    }
+
+    document.getElementById("unicodeSearchInput").addEventListener("input", renderUnicode);
+    document.getElementById("decoInput").addEventListener("input", renderDeco);
+    document.getElementById("decoCatFilter").addEventListener("change", renderDeco);
+    document.getElementById("decoFrameSelect").addEventListener("change", renderDeco);
+    document.getElementById("randomDecoBtn").addEventListener("click", () => {
+      const frames = ["none","⚔|⚔","亗|亗","『|』","꧁|꧂","༺|༻","【|】","♛|♛"];
+      document.getElementById("decoFrameSelect").value = frames[Math.floor(Math.random() * frames.length)];
+      document.getElementById("decoCatFilter").value = "all";
+      renderDeco();
+      showToast("تم توليد تشكيلة عشوائية");
+    });
+    document.getElementById("clearUniBarBtn").addEventListener("click", () => { document.getElementById("uniComposeInput").value = ""; });
+    document.getElementById("copyUniComposeBtn").addEventListener("click", async () => {
+      const v = document.getElementById("uniComposeInput").value;
+      try { await navigator.clipboard.writeText(v); } catch {}
+      showToast("تم نسخ الشريط ✓");
+    });
+    document.getElementById("sendUniToNameBtn").addEventListener("click", () => {
+      const v = document.getElementById("uniComposeInput").value.trim();
+      if (!v) return showToast("الشريط فارغ");
+      document.getElementById("decoInput").value = v;
+      renderDeco();
+      showToast("تم الإرسال إلى حقل الزخرفة");
+    });
 
     const presetSelect = document.getElementById("presetSelect");
     presetSelect.innerHTML = AI_PRESETS.map(p => `<option value="${p.id}">#${p.id} — ${p.title}</option>`).join("");
@@ -856,7 +1061,14 @@
     document.getElementById("tabLensBtn").addEventListener("click", () => { tabMode="lens"; document.getElementById("tabLensBtn").classList.add("active"); document.getElementById("tabGyroBtn").classList.remove("active"); renderGenerator(); });
     document.getElementById("tabGyroBtn").addEventListener("click", () => { tabMode="gyro"; document.getElementById("tabGyroBtn").classList.add("active"); document.getElementById("tabLensBtn").classList.remove("active"); renderGenerator(); });
     document.querySelectorAll("#adsToggle button").forEach(b => b.addEventListener("click", () => { document.querySelectorAll("#adsToggle button").forEach(x=>x.classList.remove("active")); b.classList.add("active"); adsEnabled = b.dataset.ads==="on"; renderGenerator(); saveDraft(); }));
-    document.querySelectorAll(".mode-tab").forEach(b => b.addEventListener("click", () => { document.querySelectorAll(".mode-tab").forEach(x=>x.classList.remove("active")); b.classList.add("active"); showToast(b.dataset.mode === "advanced" ? "وضع الضبط المتقدم مفعّل" : "وضع الضبط الأساسي"); }));
+
+    document.querySelectorAll(".mode-tab").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll(".mode-tab").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      const isBasic = b.dataset.mode === "basic";
+      document.getElementById("aiToolsBar").classList.toggle("hidden", isBasic);
+      showToast(isBasic ? "وضع الضبط الأساسي مفعّل" : "وضع الضبط المتقدم مفعّل");
+    }));
 
     document.querySelectorAll(".side-item").forEach(b => b.addEventListener("click", () => {
       document.querySelectorAll(".side-item").forEach(x=>x.classList.remove("active")); b.classList.add("active");
@@ -877,7 +1089,6 @@
     document.getElementById("savePngBtn").addEventListener("click", () => {
       const ratio = document.getElementById("imgRatioSelect").value;
       const width = ratio === "square" ? 960 : ratio === "story" ? 960 : 820;
-
       const sections = [
         { title: "Camera Sensitivity", group: "cam", keys: KEYS, labels: KEY_LABELS },
         ...(adsEnabled ? [{ title: "ADS Sensitivity", group: "ads", keys: KEYS, labels: KEY_LABELS }] : []),
@@ -885,72 +1096,29 @@
         ...(adsEnabled ? [{ title: "ADS Gyroscope Sensitivity", group: "adsGyro", keys: KEYS, labels: KEY_LABELS }] : []),
         { title: "Camera Sensitivity (Free Look)", group: "free", keys: FREE_KEYS, labels: FREE_LABELS }
       ];
-
-      const rowStep = 32;
-      const sectionHeaderSpace = 44;
-      const topPad = ratio === "story" ? 110 : 44;
+      const rowStep = 32, sectionHeaderSpace = 44, topPad = ratio === "story" ? 110 : 44;
       const totalRows = sections.reduce((sum, s) => sum + s.keys.length, 0);
-      const estimatedHeight = topPad + 115 + sections.length * sectionHeaderSpace + totalRows * rowStep + 64;
-      const height = Math.max(estimatedHeight, ratio === "square" ? 1100 : ratio === "story" ? 1500 : 1200);
-
-      const c = document.createElement("canvas");
-      c.width = width;
-      c.height = height;
+      const height = Math.max(topPad + 115 + sections.length * sectionHeaderSpace + totalRows * rowStep + 64, ratio === "square" ? 1100 : ratio === "story" ? 1500 : 1200);
+      const c = document.createElement("canvas"); c.width = width; c.height = height;
       const ctx = c.getContext("2d");
-
-      ctx.fillStyle = "#16181c";
-      ctx.fillRect(0, 0, width, height);
-
+      ctx.fillStyle = "#16181c"; ctx.fillRect(0, 0, width, height);
       let y = topPad;
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 26px Cairo, sans-serif";
-      ctx.fillText("PUBG Mobile sensitivity", 32, y);
-      y += 30;
-
-      ctx.fillStyle = "#f59e0b";
-      ctx.font = "bold 20px Cairo, sans-serif";
-      ctx.fillText(`${activePreset.title} 🔥`, 32, y);
-      y += 24;
-
-      ctx.fillStyle = "#94a3b8";
-      ctx.font = "15px Cairo, sans-serif";
-      ctx.fillText("Extreme • 60/90 FPS • SensiAI Pro", 32, y);
-      y += 28;
-
+      ctx.fillStyle = "#ffffff"; ctx.font = "bold 26px Cairo, sans-serif"; ctx.fillText("PUBG Mobile sensitivity", 32, y); y += 30;
+      ctx.fillStyle = "#f59e0b"; ctx.font = "bold 20px Cairo, sans-serif"; ctx.fillText(`#${activePreset.id} — ${activePreset.title} 🔥`, 32, y); y += 24;
+      ctx.fillStyle = "#94a3b8"; ctx.font = "15px Cairo, sans-serif"; ctx.fillText("Extreme • 60/90 FPS • SensiAI Pro", 32, y); y += 28;
       sections.forEach(sec => {
-        ctx.fillStyle = "#e2e8f0";
-        ctx.font = "bold 18px Cairo, sans-serif";
-        ctx.fillText(sec.title, 32, y);
-        y += 12;
-
+        ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 18px Cairo, sans-serif"; ctx.fillText(sec.title, 32, y); y += 12;
         sec.keys.forEach((k, idx) => {
-          ctx.fillStyle = idx % 2 === 0 ? "#1f242d" : "#181c23";
-          ctx.fillRect(32, y, width - 64, 30);
-
-          ctx.fillStyle = "#cbd5e1";
-          ctx.font = "14.5px Cairo, sans-serif";
-          ctx.fillText(sec.labels[k], 46, y + 20);
-
-          ctx.fillStyle = "#ffffff";
-          ctx.font = "bold 15.5px ui-monospace, monospace";
-          ctx.textAlign = "right";
-          ctx.fillText(`${state[sec.group][k]}%`, width - 48, y + 20);
-          ctx.textAlign = "left";
-
+          ctx.fillStyle = idx % 2 === 0 ? "#1f242d" : "#181c23"; ctx.fillRect(32, y, width - 64, 30);
+          ctx.fillStyle = "#cbd5e1"; ctx.font = "14.5px Cairo, sans-serif"; ctx.fillText(sec.labels[k], 46, y + 20);
+          ctx.fillStyle = "#ffffff"; ctx.font = "bold 15.5px ui-monospace, monospace"; ctx.textAlign = "right";
+          ctx.fillText(`${state[sec.group][k]}%`, width - 48, y + 20); ctx.textAlign = "left";
           y += rowStep;
         });
-
         y += 12;
       });
-
-      ctx.fillStyle = "#64748b";
-      ctx.font = "14px ui-monospace, monospace";
-      ctx.fillText("sensitivitygenerator.com • @UP_ROK", 32, height - 22);
-
-      const a = document.createElement("a");
-      a.download = `SensiAI-${ratio}.png`;
-      a.href = c.toDataURL();
-      a.click();
+      ctx.fillStyle = "#64748b"; ctx.font = "14px ui-monospace, monospace"; ctx.fillText("sensitivitygenerator.com • @UP_ROK", 32, height - 22);
+      const a = document.createElement("a"); a.download = `SensiAI-${ratio}.png`; a.href = c.toDataURL(); a.click();
       showToast("تم حفظ البطاقة PNG بخط واضح وكامل ✓");
     });
 
@@ -962,6 +1130,45 @@
       const el = document.getElementById("scopePills");
       el.innerHTML = KEYS.map(k => `<button type="button" class="scope-pill ${k===activeScopeKey?"active":""}" data-k="${k}">${KEY_LABELS[k]}</button>`).join("");
       el.querySelectorAll(".scope-pill").forEach(b => b.addEventListener("click", () => { activeScopeKey=b.dataset.k; renderCalibration(); }));
+
+      const manualEl = document.getElementById("calibManualRows");
+      if (manualEl && state && baseSnapshot) {
+        const k = activeScopeKey;
+        const rows = [
+          { group: "cam", label: "Camera Sensitivity", badge: "blue", max: 300 },
+          { group: "ads", label: "ADS Sensitivity", badge: "gold", max: 300 },
+          { group: "gyro", label: "Gyroscope Sensitivity", badge: "gold", max: 400 },
+          { group: "adsGyro", label: "ADS Gyroscope Sensitivity", badge: "blue", max: 400 }
+        ];
+        manualEl.innerHTML = `<div class="sec-banner"><span>ضبط يدوي للمنظار: ${KEY_LABELS[k]}</span><span>- / +</span></div>` +
+          rows.map(r => {
+            const val = state[r.group][k];
+            const d = val - baseSnapshot[r.group][k];
+            const delta = d ? `<span class="sens-delta">${d > 0 ? `+${d}%` : `${d}%`}</span>` : "";
+            return `<div class="sens-row">
+              <div class="sens-label">${r.label}${delta}</div>
+              <div class="val-badge ${r.badge}">${val}%</div>
+              <button type="button" class="step-btn" data-cg="${r.group}" data-cd="-1" data-cm="${r.max}">-</button>
+              <input type="range" min="1" max="${r.max}" value="${val}" data-cg="${r.group}" data-cm="${r.max}" />
+              <button type="button" class="step-btn" data-cg="${r.group}" data-cd="1" data-cm="${r.max}">+</button>
+            </div>`;
+          }).join("");
+
+        manualEl.querySelectorAll(".step-btn").forEach(btn => btn.addEventListener("click", () => {
+          calibHistory.push(JSON.parse(JSON.stringify(state)));
+          const g = btn.dataset.cg, d = Number(btn.dataset.cd), m = Number(btn.dataset.cm);
+          state[g][k] = Math.max(1, Math.min(m, state[g][k] + d));
+          document.getElementById("calibDiffNote").textContent = `تم التعديل: ${KEY_LABELS[k]} → ADS ${state.ads[k]}% | Gyro ${state.adsGyro[k]}%`;
+          renderGenerator(); renderCalibration(); saveDraft();
+        }));
+
+        manualEl.querySelectorAll("input[type='range']").forEach(inp => inp.addEventListener("input", () => {
+          const g = inp.dataset.cg, m = Number(inp.dataset.cm);
+          state[g][k] = Math.max(1, Math.min(m, Number(inp.value) || 1));
+          document.getElementById("calibDiffNote").textContent = `تم التعديل: ${KEY_LABELS[k]} → ADS ${state.ads[k]}% | Gyro ${state.adsGyro[k]}%`;
+          renderGenerator(); renderCalibration(); saveDraft();
+        }));
+      }
     }
     document.querySelectorAll("[data-symptom]").forEach(b => b.addEventListener("click", () => {
       calibHistory.push(JSON.parse(JSON.stringify(state)));
@@ -973,10 +1180,10 @@
       else if (s==="slow") { state.cam[k]=Math.min(300,state.cam[k]+4); state.gyro[k]=Math.min(400,state.gyro[k]+4); }
       else state.adsGyro[k]=Math.max(1,state.adsGyro[k]-4);
       document.getElementById("calibDiffNote").textContent = `تم التعديل: ${KEY_LABELS[k]} → ADS ${state.ads[k]}% | Gyro ${state.adsGyro[k]}%`;
-      renderGenerator(); saveDraft(); showToast("تم تطبيق خطوة الضبط");
+      renderGenerator(); renderCalibration(); saveDraft(); showToast("تم تطبيق خطوة الضبط");
     }));
     document.getElementById("markScopeDoneBtn").addEventListener("click", () => { completedScopes.add(activeScopeKey); activeScopeKey = KEYS[(KEYS.indexOf(activeScopeKey)+1)%KEYS.length]; renderCalibration(); });
-    document.getElementById("undoCalibBtn").addEventListener("click", () => { const prev=calibHistory.pop(); if(prev){ state=prev; renderGenerator(); saveDraft(); showToast("تم التراجع"); } });
+    document.getElementById("undoCalibBtn").addEventListener("click", () => { const prev=calibHistory.pop(); if(prev){ state=prev; renderGenerator(); renderCalibration(); saveDraft(); showToast("تم التراجع"); } });
     document.getElementById("goAiFromCalibBtn").addEventListener("click", () => switchTab("aiPage"));
     document.getElementById("voteYesBtn").addEventListener("click", () => { document.getElementById("voteResult").textContent = "شكراً لصوتك: تم تسجيل أن الإعدادات تعمل 👍"; showToast("تم تسجيل التصويت"); });
     document.getElementById("voteNoBtn").addEventListener("click", () => { document.getElementById("voteResult").textContent = "تم التسجيل: جرّب تعديل المنظار بخطوة 4–5 👎"; showToast("تم تسجيل التصويت"); });
@@ -1009,8 +1216,21 @@
       renderPlayerCards(list, document.getElementById("cardsGrid"), "m");
       document.getElementById("sensCount").textContent = `الحساسية: ${playersData.filter(p=>isCode(p.sensitivity)).length}/20`;
       document.getElementById("ctrlCount").textContent = `التحكم: ${playersData.filter(p=>isCode(p.controls)).length}/20`;
+      syncOwnerInputsFromSlot();
       handleHashHighlight();
     }
+
+    function syncOwnerInputsFromSlot() {
+      const idx = Math.max(0, Math.min(19, (Number(document.getElementById("editSlotNum").value) || 1) - 1));
+      const p = playersData[idx];
+      if (!p) return;
+      document.getElementById("editName").value = p.name || "";
+      document.getElementById("editFps").value = p.fps || "";
+      document.getElementById("editSens").value = p.sensitivity || "";
+      document.getElementById("editCtrl").value = p.controls || "";
+      document.getElementById("editGyro").value = p.gyro || "gyro";
+    }
+    document.getElementById("editSlotNum").addEventListener("input", syncOwnerInputsFromSlot);
 
     function handleHashHighlight() {
       const m = location.hash.match(/^#player-(\d+)$/);
@@ -1026,22 +1246,28 @@
     window.addEventListener("hashchange", handleHashHighlight);
 
     async function hydratePlayers() {
+      let hasRemote = false;
       try {
         const res = await fetch("./players.json", { cache: "no-store" });
         if (res.ok) {
           const remote = await res.json();
           if (Array.isArray(remote) && remote.length === 20) {
             playersData = remote.map((p, i) => ({ ...DEFAULT_PLAYERS[i], ...p }));
-            document.getElementById("dataSourceBadge").textContent = "مصدر الخانات: players.json + حفظ محلي ✓";
+            hasRemote = true;
           }
         }
       } catch {}
+      let hasLocal = false;
       try {
         const localSaved = JSON.parse(localStorage.getItem(PLAYERS_KEY) || "null");
         if (Array.isArray(localSaved) && localSaved.length === 20) {
           playersData = localSaved.map((p, i) => ({ ...playersData[i], ...p }));
+          hasLocal = true;
         }
       } catch {}
+      document.getElementById("dataSourceBadge").textContent = hasLocal
+        ? "مصدر الخانات: حفظ محلي نشط ✓"
+        : (hasRemote ? "مصدر الخانات: players.json ✓" : "تنبيه: تحديثات ببجي الكبرى قد تتطلب ضبطاً طفيفاً • حفظ تلقائي مفعّل");
       renderMain();
     }
 
@@ -1053,6 +1279,7 @@
       }
       switchTab("mainPage");
       document.getElementById("ownerEditBox").classList.toggle("open");
+      syncOwnerInputsFromSlot();
     });
 
     document.getElementById("saveSlotBtn").addEventListener("click", () => {
@@ -1121,7 +1348,7 @@
     function applyLayoutMode(mode) {
       const isMobile = mode === "mobile";
       document.body.classList.toggle("mobile-layout", isMobile);
-      layoutBtn.textContent = isMobile ? "💻 مكتبي" : "📱 هاتف";
+      layoutBtn.innerHTML = isMobile ? `<span class="glyph">◫</span> مكتبي` : `<span class="glyph">◫</span> هاتف`;
       try { localStorage.setItem(LAYOUT_KEY, isMobile ? "mobile" : "desktop"); } catch {}
     }
     layoutBtn.addEventListener("click", () => {
@@ -1129,15 +1356,18 @@
       applyLayoutMode(next);
       showToast(next === "mobile" ? "تم التبديل إلى تنسيق الهاتف" : "تم التبديل إلى التنسيق المكتبي");
     });
-    const savedLayout = localStorage.getItem(LAYOUT_KEY) || (window.innerWidth <= 768 ? "mobile" : "desktop");
-    applyLayoutMode(savedLayout);
+    applyLayoutMode(localStorage.getItem(LAYOUT_KEY) || (window.innerWidth <= 768 ? "mobile" : "desktop"));
 
     const modal = document.getElementById("contactModal");
     document.getElementById("openContactModalBtn").addEventListener("click", () => modal.classList.add("open"));
     document.getElementById("closeContactModalBtn").addEventListener("click", () => modal.classList.remove("open"));
     modal.addEventListener("click", e => { if(e.target===modal) modal.classList.remove("open"); });
     document.getElementById("copyEmailBtn").addEventListener("click", async () => { try { await navigator.clipboard.writeText(OWNER_EMAIL); showToast("تم نسخ الإيميل"); } catch {} });
-    document.getElementById("themeBtn").addEventListener("click", () => { document.body.classList.toggle("light"); document.getElementById("themeBtn").textContent = document.body.classList.contains("light") ? "الوضع الليلي" : "الوضع النهاري"; });
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      const isLight = document.body.classList.contains("light");
+      document.getElementById("themeBtn").innerHTML = `<span class="glyph">◐</span> ${isLight ? "الوضع الليلي" : "الوضع النهاري"}`;
+    });
     document.getElementById("searchInput").addEventListener("input", renderMain);
     document.getElementById("playStyleFilter").addEventListener("change", renderMain);
     document.getElementById("filledOnlyBtn").addEventListener("click", e => { filledOnly=!filledOnly; e.currentTarget.classList.toggle("active",filledOnly); renderMain(); });
@@ -1154,6 +1384,8 @@
       loadPreset(p, draft?.state || null);
     } catch { loadPreset(AI_PRESETS[0]); }
     renderPlayerCards(FOLLOWERS_DATA.map((p,i)=>({...p,index:i+1})), document.getElementById("followersGrid"), "f");
+    renderDeco();
+    renderUnicode();
     hydratePlayers();
   </script>
 </body>
