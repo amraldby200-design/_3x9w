@@ -6,7 +6,7 @@
   <title>Sensitivity Generator Pro | أكواد حساسية وأزرار تحكم ببجي</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <style>
     :root {
       --bg: #0b0f17;
@@ -1744,8 +1744,13 @@
 
     async function hydratePlayers() {
       let hasRemote = false;
+      let fetchTimer = null;
       try {
-        const res = await fetch("./players.json", { cache: "no-store" });
+        const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        if (controller) fetchTimer = setTimeout(() => controller.abort(), 1800);
+        const options = { cache: "default" };
+        if (controller) options.signal = controller.signal;
+        const res = await fetch("./players.json", options);
         if (res.ok) {
           const remote = await res.json();
           if (Array.isArray(remote) && remote.length === 20) {
@@ -1754,6 +1759,7 @@
           }
         }
       } catch {}
+      finally { if (fetchTimer !== null) clearTimeout(fetchTimer); }
       let hasLocal = false;
       try {
         const localSaved = JSON.parse(localStorage.getItem(PLAYERS_KEY) || "null");
@@ -1789,7 +1795,9 @@
       applyLayoutMode(next);
       showToast(next === "mobile" ? "تم التبديل إلى تنسيق الهاتف" : "تم التبديل إلى التنسيق المكتبي");
     });
-    applyLayoutMode(localStorage.getItem(LAYOUT_KEY) || (window.innerWidth <= 768 ? "mobile" : "desktop"));
+    let savedLayout = null;
+    try { savedLayout = localStorage.getItem(LAYOUT_KEY); } catch {}
+    applyLayoutMode(savedLayout || (window.innerWidth <= 768 ? "mobile" : "desktop"));
 
     const modal = document.getElementById("contactModal");
     document.getElementById("openContactModalBtn").addEventListener("click", () => modal.classList.add("open"));
@@ -1821,7 +1829,15 @@
     renderPlayerCards(FOLLOWERS_DATA.map((p,i)=>({...p,index:i+1})), document.getElementById("followersGrid"), "f");
     renderDeco();
     renderUnicode();
+    renderMain(); // Show built-in player data immediately, even on slow connections.
     hydratePlayers();
+
+    // Offline cache is optional: the page still works if registration is unavailable.
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
