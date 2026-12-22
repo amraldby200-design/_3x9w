@@ -6,7 +6,7 @@
   <title>Sensitivity Generator Pro | أكواد حساسية وأزرار تحكم ببجي</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #0b0f17;
@@ -525,6 +525,43 @@
       body:not(.mobile-layout) .deco-controls { grid-template-columns: 1fr; }
       body:not(.mobile-layout) .sidebar { position: static; }
     }
+  
+    /* Purple gaming artwork: local, compressed images; decorative only */
+    .section-art {
+      position: relative; overflow: hidden; isolation: isolate;
+      min-height: 132px; margin: 0 0 12px; border-radius: 16px;
+      border: 1px solid rgba(168,85,247,.48);
+      background: linear-gradient(100deg, rgba(10,5,24,.94), rgba(45,12,88,.34));
+      box-shadow: 0 0 22px rgba(139,92,246,.20), inset 0 0 24px rgba(139,92,246,.12);
+    }
+    .section-art img {
+      display:block; width:100%; height:clamp(132px, 22vw, 218px);
+      object-fit:cover; object-position:center 42%; opacity:.88;
+      filter:saturate(1.08) contrast(1.04);
+    }
+    .section-art::after {
+      content:""; position:absolute; inset:0; pointer-events:none;
+      background:linear-gradient(90deg, rgba(12,5,28,.80), rgba(30,8,58,.18) 58%, rgba(12,5,28,.22));
+      box-shadow:inset 0 0 35px rgba(168,85,247,.30);
+    }
+    .section-art-label {
+      position:absolute; z-index:1; right:18px; bottom:14px; margin:0;
+      color:#fff; font-weight:800; font-size:clamp(.95rem,2.5vw,1.35rem);
+      text-shadow:0 2px 12px #160026, 0 0 14px #a855f7;
+    }
+    .home-hero {
+      background-image: linear-gradient(90deg,rgba(10,5,24,.95),rgba(17,7,35,.74) 55%,rgba(17,7,35,.35)), url("./images/hero-warrior.webp");
+      background-size:cover; background-position:center 38%;
+      border:1px solid rgba(168,85,247,.42);
+      box-shadow:0 0 28px rgba(139,92,246,.18);
+    }
+    .service-card { border-color:rgba(168,85,247,.24); box-shadow:0 0 15px rgba(139,92,246,.08); }
+    @media(max-width:600px) {
+      .section-art { min-height:112px; border-radius:12px; }
+      .section-art img { height:132px; }
+      .section-art-label { right:12px; bottom:10px; }
+    }
+
   </style>
 </head>
 <body id="top">
@@ -683,6 +720,11 @@
     </section>
 
     <section id="guidesPage" class="page-sec">
+      <div class="section-art" aria-label="شروحات وتدريب اللاعبين">
+        <img src="./images/community-squad.webp" alt="شروحات وتدريب اللاعبين" loading="lazy" decoding="async">
+        <p class="section-art-label">شروحات وتدريب اللاعبين</p>
+      </div>
+
       <div class="card-panel">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <div>
@@ -701,6 +743,11 @@
     </section>
 
     <section id="aiPage" class="page-sec">
+      <div class="section-art" aria-label="مولد الحساسية والأسلحة">
+        <img src="./images/weapon-m416.webp" alt="مولد الحساسية والأسلحة" loading="lazy" decoding="async">
+        <p class="section-art-label">مولد الحساسية والأسلحة</p>
+      </div>
+
       <div class="workbench">
         <div class="main-pane">
           <div class="pane-header">
@@ -806,6 +853,11 @@
     </section>
 
     <section id="calibPage" class="page-sec">
+      <div class="section-art" aria-label="معايرة المناظير">
+        <img src="./images/scope-calibration.webp" alt="معايرة المناظير" loading="lazy" decoding="async">
+        <p class="section-art-label">معايرة المناظير</p>
+      </div>
+
       <div class="card-panel" id="calibTabMount">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <div>
@@ -849,6 +901,11 @@
     </section>
 
     <section id="mainPage" class="page-sec">
+      <div class="section-art" aria-label="أكواد اللاعبين">
+        <img src="./images/player-codes.webp" alt="أكواد اللاعبين" loading="lazy" decoding="async">
+        <p class="section-art-label">أكواد اللاعبين</p>
+      </div>
+
       <div class="card-panel">
         <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
           <input type="text" id="searchInput" placeholder="ابحث باسم اللاعب..." style="flex:1; min-width:200px; padding:9px 12px; border-radius:8px; border:1px solid var(--border); background:var(--panel-2); color:var(--text); font-family:inherit;" />
@@ -868,6 +925,11 @@
     </section>
 
     <section id="decoPage" class="page-sec">
+      <div class="section-art" aria-label="زخرفة الأسماء والرموز">
+        <img src="./images/unicode-emblem.webp" alt="زخرفة الأسماء والرموز" loading="lazy" decoding="async">
+        <p class="section-art-label">زخرفة الأسماء والرموز</p>
+      </div>
+
       <div class="card-panel">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <div>
@@ -936,6 +998,11 @@
     </section>
 
     <section id="followersPage" class="page-sec">
+      <div class="section-art" aria-label="مجتمع اللاعبين">
+        <img src="./images/community-squad.webp" alt="مجتمع اللاعبين" loading="lazy" decoding="async">
+        <p class="section-art-label">مجتمع اللاعبين</p>
+      </div>
+
       <div class="card-panel">
         <h2>➕ مجتمع اللاعبين — ضيف المجتمع</h2>
         <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:8px; margin:10px 0;">
@@ -1744,13 +1811,8 @@
 
     async function hydratePlayers() {
       let hasRemote = false;
-      let fetchTimer = null;
       try {
-        const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-        if (controller) fetchTimer = setTimeout(() => controller.abort(), 1800);
-        const options = { cache: "default" };
-        if (controller) options.signal = controller.signal;
-        const res = await fetch("./players.json", options);
+        const res = await fetch("./players.json", { cache: "no-store" });
         if (res.ok) {
           const remote = await res.json();
           if (Array.isArray(remote) && remote.length === 20) {
@@ -1759,7 +1821,6 @@
           }
         }
       } catch {}
-      finally { if (fetchTimer !== null) clearTimeout(fetchTimer); }
       let hasLocal = false;
       try {
         const localSaved = JSON.parse(localStorage.getItem(PLAYERS_KEY) || "null");
@@ -1795,9 +1856,7 @@
       applyLayoutMode(next);
       showToast(next === "mobile" ? "تم التبديل إلى تنسيق الهاتف" : "تم التبديل إلى التنسيق المكتبي");
     });
-    let savedLayout = null;
-    try { savedLayout = localStorage.getItem(LAYOUT_KEY); } catch {}
-    applyLayoutMode(savedLayout || (window.innerWidth <= 768 ? "mobile" : "desktop"));
+    applyLayoutMode(localStorage.getItem(LAYOUT_KEY) || (window.innerWidth <= 768 ? "mobile" : "desktop"));
 
     const modal = document.getElementById("contactModal");
     document.getElementById("openContactModalBtn").addEventListener("click", () => modal.classList.add("open"));
@@ -1829,15 +1888,7 @@
     renderPlayerCards(FOLLOWERS_DATA.map((p,i)=>({...p,index:i+1})), document.getElementById("followersGrid"), "f");
     renderDeco();
     renderUnicode();
-    renderMain(); // Show built-in player data immediately, even on slow connections.
     hydratePlayers();
-
-    // Offline cache is optional: the page still works if registration is unavailable.
-    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
-    }
   </script>
 </body>
 </html>
